@@ -1,0 +1,184 @@
+{
+  "id": 12,
+  "slug": "1989-1993-the-world-wide-web",
+  "part": 2,
+  "categoryId": "the-web",
+  "title": "1989–1993: the **World Wide Web**",
+  "year": 1991,
+  "yearLabel": "1989–1993",
+  "event": "The Web",
+  "subtitle": "Problem: information scattered and unlinked",
+  "category": {
+    "id": "the-web",
+    "name": "The Web",
+    "part": 2
+  },
+  "cost": "**Early web:** one page ≈ one request, mostly text",
+  "simulation": {
+    "startTraffic": 60,
+    "unit": "page views / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 60,
+        "y": 200,
+        "label": "You",
+        "sublabel": "a browser"
+      },
+      {
+        "id": "net",
+        "kind": "isp",
+        "x": 220,
+        "y": 200,
+        "label": "The internet",
+        "capacity": 10000
+      },
+      {
+        "id": "s1",
+        "kind": "server",
+        "x": 440,
+        "y": 80,
+        "label": "info.cern.ch",
+        "sublabel": "the first website",
+        "capacity": 100
+      },
+      {
+        "id": "s2",
+        "kind": "server",
+        "x": 440,
+        "y": 200,
+        "label": "A university site",
+        "capacity": 400
+      },
+      {
+        "id": "s3",
+        "kind": "server",
+        "x": 440,
+        "y": 320,
+        "label": "A personal page",
+        "capacity": 400
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "net",
+          "s1"
+        ],
+        "weight": 0.5
+      },
+      {
+        "path": [
+          "u",
+          "net",
+          "s2"
+        ],
+        "weight": 0.3
+      },
+      {
+        "path": [
+          "u",
+          "net",
+          "s3"
+        ],
+        "weight": 0.2
+      }
+    ],
+    "extraEdges": [
+      [
+        "s1",
+        "s2"
+      ],
+      [
+        "s2",
+        "s3"
+      ]
+    ]
+  },
+  "content": {
+    "story": [
+      "**The problem:** at CERN, the physics lab near Geneva, thousands of scientists kept documents on many incompatible computers. Finding anything, or linking one paper to another, was painful.",
+      "**The invention:** in **March 1989** **Tim Berners-Lee** proposed a web of linked documents. By the end of 1990 he had a browser and a server running, built on three ideas: **HTML** (how to write a page), **URL** (an address for every page) and **HTTP** (how to ask for one). The first website, info.cern.ch, opened to the public in **1991**. On **30 April 1993** CERN made the Web software free for anyone, and the graphical Mosaic browser (1993) brought pictures. The dashed lines are **hyperlinks**."
+    ],
+    "comparison": "**Like a library where every book can point to any page of any other book,** and you can jump there with one click.",
+    "whatBreaksNext": "Everything travelled as plain text. When people began shopping and banking on the Web in the mid-1990s, anyone on the path could read credit card numbers.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "Anyone could publish, and anyone could link to anyone, with no permission needed. And it was free: CERN gave it away in 1993."
+    },
+    "realLifeExamples": [
+      "On Wikipedia you read about Dhaka, click “Bay of Bengal”, then “Sundarbans”. Each link could point to a different server anywhere, and nobody needed permission to link to it.",
+      "Your school or office notice board pins a link to a Google Form. You click it and land on a page on a completely different server. That simple jump is the Web’s big idea.",
+      "When you share a news article link in a group chat, anyone can open the exact same page, because every page has its own address: a URL."
+    ],
+    "systemDesign": [
+      "**URLs are part of your API design**: clear, stable paths like /products/42.",
+      "HTTP is **stateless**: each request stands alone. That’s why you can add more servers easily.",
+      "Simple, open standards win: HTTP + HTML + URL still sit under almost every app."
+    ],
+    "watchOut": "The Web is not the internet. Email (1971) and file transfer were around long before. The Web is one app that runs **on** the internet. Push the slider: the first web server was a single NeXT computer, and it turns red first.",
+    "resources": [
+      {
+        "name": "Web server",
+        "detail": "One machine served the first site"
+      },
+      {
+        "name": "Browser",
+        "detail": "Shows HTML, follows links"
+      },
+      {
+        "name": "Network",
+        "detail": "Mostly small text pages"
+      }
+    ],
+    "words": [
+      {
+        "term": "World Wide Web",
+        "meaning": "pages linked to each other across the internet"
+      },
+      {
+        "term": "HTML",
+        "meaning": "the language pages are written in"
+      },
+      {
+        "term": "HTTP",
+        "meaning": "the rules for asking for a page"
+      },
+      {
+        "term": "Hyperlink",
+        "meaning": "a clickable jump to another page"
+      },
+      {
+        "term": "Browser",
+        "meaning": "the program that fetches and shows pages"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Tim Berners-Lee: the invention of the World Wide Web",
+        "channel": "CERN",
+        "url": "https://www.youtube.com/results?search_query=CERN%20Tim%20Berners-Lee%20invention%20of%20the%20World%20Wide%20Web"
+      },
+      {
+        "title": "The Internet: HTTP & HTML",
+        "channel": "Code.org",
+        "url": "https://www.youtube.com/results?search_query=code.org%20the%20internet%20http%20and%20html"
+      }
+    ],
+    "reading": [
+      {
+        "title": "The birth of the Web",
+        "source": "CERN · the official story",
+        "url": "https://home.cern/science/computing/birth-web"
+      },
+      {
+        "title": "Information Management: a Proposal (1989)",
+        "source": "W3C · Tim Berners-Lee’s original proposal",
+        "url": "https://www.w3.org/History/1989/proposal.html"
+      }
+    ]
+  }
+}

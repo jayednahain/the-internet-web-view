@@ -1,0 +1,304 @@
+{
+  "title": "The internet, level by level",
+  "subtitle": "Follow one click across the internet, then see how each part was invented, from ARPANET (1969) to HTTP/3 (2022).",
+  "companion": {
+    "title": "System design, level by level",
+    "url": "https://claude.ai/artifact/1zo8NuWfZQHvHoWGZng2nc"
+  },
+  "timelineRange": {
+    "from": 1965,
+    "to": 2026
+  },
+  "journey": [
+    {
+      "label": "Click",
+      "levelId": 0
+    },
+    {
+      "label": "DNS",
+      "levelId": 1
+    },
+    {
+      "label": "Packets",
+      "levelId": 2
+    },
+    {
+      "label": "Routers",
+      "levelId": 3
+    },
+    {
+      "label": "Cables",
+      "levelId": 4
+    },
+    {
+      "label": "TCP",
+      "levelId": 5
+    },
+    {
+      "label": "TLS",
+      "levelId": 6
+    },
+    {
+      "label": "Server",
+      "levelId": 7
+    },
+    {
+      "label": "Draw",
+      "levelId": 8
+    }
+  ],
+  "parts": [
+    {
+      "id": 1,
+      "title": "Part 1 · The journey of one click",
+      "categories": [
+        {
+          "id": "find-it",
+          "name": "Find it",
+          "about": "The whole trip, and a name becomes a number",
+          "levelIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "travel",
+          "name": "Travel",
+          "about": "Packets, routers and cables",
+          "levelIds": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "talk-safely",
+          "name": "Talk safely",
+          "about": "A reliable, private connection",
+          "levelIds": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "arrive",
+          "name": "Arrive",
+          "about": "The server answers; the browser draws",
+          "levelIds": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Part 2 · Problems → inventions",
+      "categories": [
+        {
+          "id": "birth",
+          "name": "Birth",
+          "about": "1969–1983",
+          "levelIds": [
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "id": "the-web",
+          "name": "The Web",
+          "about": "1989–1998",
+          "levelIds": [
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "id": "everyone-everywhere",
+          "name": "Everyone, everywhere",
+          "about": "1994–2026",
+          "levelIds": [
+            15,
+            16
+          ]
+        },
+        {
+          "id": "faster",
+          "name": "Faster",
+          "about": "2009–2022",
+          "levelIds": [
+            17,
+            18
+          ]
+        }
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 0,
+      "slug": "what-happens-when-you-click",
+      "part": 1,
+      "categoryId": "find-it",
+      "title": "What happens when you **click**"
+    },
+    {
+      "id": 1,
+      "slug": "dns-the-internets-phone-book",
+      "part": 1,
+      "categoryId": "find-it",
+      "title": "DNS, the internet’s **phone book**"
+    },
+    {
+      "id": 2,
+      "slug": "cut-it-into-packets",
+      "part": 1,
+      "categoryId": "travel",
+      "title": "Cut it into **packets**"
+    },
+    {
+      "id": 3,
+      "slug": "routers-and-isps",
+      "part": 1,
+      "categoryId": "travel",
+      "title": "Routers and **ISPs**"
+    },
+    {
+      "id": 4,
+      "slug": "under-the-ocean",
+      "part": 1,
+      "categoryId": "travel",
+      "title": "Under the **ocean**"
+    },
+    {
+      "id": 5,
+      "slug": "tcp-nothing-lost-all-in-order",
+      "part": 1,
+      "categoryId": "talk-safely",
+      "title": "TCP: **nothing lost**, all in order"
+    },
+    {
+      "id": 6,
+      "slug": "tls-lock-the-conversation",
+      "part": 1,
+      "categoryId": "talk-safely",
+      "title": "TLS: lock the **conversation**"
+    },
+    {
+      "id": 7,
+      "slug": "the-server-answers",
+      "part": 1,
+      "categoryId": "arrive",
+      "title": "The server **answers**"
+    },
+    {
+      "id": 8,
+      "slug": "the-browser-draws-the-page",
+      "part": 1,
+      "categoryId": "arrive",
+      "title": "The browser **draws** the page"
+    },
+    {
+      "id": 9,
+      "slug": "1969-arpanet",
+      "part": 2,
+      "categoryId": "birth",
+      "title": "1969: **ARPANET**",
+      "year": 1969,
+      "yearLabel": "1969",
+      "event": "ARPANET"
+    },
+    {
+      "id": 10,
+      "slug": "1974-1983-tcp-ip-joins-the-networks",
+      "part": 2,
+      "categoryId": "birth",
+      "title": "1974–1983: **TCP/IP** joins the networks",
+      "year": 1974,
+      "yearLabel": "1974–1983",
+      "event": "TCP/IP"
+    },
+    {
+      "id": 11,
+      "slug": "1983-dns-replaces-one-big-file",
+      "part": 2,
+      "categoryId": "birth",
+      "title": "1983: **DNS** replaces one big file",
+      "year": 1983,
+      "yearLabel": "1983",
+      "event": "DNS"
+    },
+    {
+      "id": 12,
+      "slug": "1989-1993-the-world-wide-web",
+      "part": 2,
+      "categoryId": "the-web",
+      "title": "1989–1993: the **World Wide Web**",
+      "year": 1991,
+      "yearLabel": "1989–1993",
+      "event": "The Web"
+    },
+    {
+      "id": 13,
+      "slug": "1995-2018-https-everywhere",
+      "part": 2,
+      "categoryId": "the-web",
+      "title": "1995–2018: **HTTPS** everywhere",
+      "year": 1995,
+      "yearLabel": "1995–2018",
+      "event": "HTTPS"
+    },
+    {
+      "id": 14,
+      "slug": "1998-cdns-bring-copies-closer",
+      "part": 2,
+      "categoryId": "the-web",
+      "title": "1998: **CDNs** bring copies closer",
+      "year": 1998,
+      "yearLabel": "1998",
+      "event": "CDN"
+    },
+    {
+      "id": 15,
+      "slug": "1994-today-nat-and-ipv6",
+      "part": 2,
+      "categoryId": "everyone-everywhere",
+      "title": "1994–today: **NAT** and **IPv6**",
+      "year": 2011,
+      "yearLabel": "1994–2026",
+      "event": "NAT and IPv6"
+    },
+    {
+      "id": 16,
+      "slug": "2001-2019-the-internet-in-your-pocket",
+      "part": 2,
+      "categoryId": "everyone-everywhere",
+      "title": "2001–2019: the internet in your **pocket**",
+      "year": 2007,
+      "yearLabel": "2001–2019",
+      "event": "Mobile internet"
+    },
+    {
+      "id": 17,
+      "slug": "2015-http-2-many-files-on-one-line",
+      "part": 2,
+      "categoryId": "faster",
+      "title": "2015: **HTTP/2**, many files on one line",
+      "year": 2015,
+      "yearLabel": "2015",
+      "event": "HTTP/2"
+    },
+    {
+      "id": 18,
+      "slug": "2022-http-3-and-quic",
+      "part": 2,
+      "categoryId": "faster",
+      "title": "2022: **HTTP/3** and QUIC",
+      "year": 2022,
+      "yearLabel": "2022",
+      "event": "HTTP/3"
+    }
+  ]
+}

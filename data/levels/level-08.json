@@ -1,0 +1,213 @@
+{
+  "id": 8,
+  "slug": "the-browser-draws-the-page",
+  "part": 1,
+  "categoryId": "arrive",
+  "title": "The browser **draws** the page",
+  "subtitle": "Text becomes pixels",
+  "category": {
+    "id": "arrive",
+    "name": "Arrive",
+    "part": 1
+  },
+  "cost": "**Cost:** usually 50–500 ms after the HTML arrives",
+  "simulation": {
+    "startTraffic": 200,
+    "unit": "files / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "net",
+        "kind": "isp",
+        "x": 60,
+        "y": 200,
+        "label": "Files arrive",
+        "sublabel": "HTML · CSS · JS"
+      },
+      {
+        "id": "dom",
+        "kind": "step",
+        "x": 190,
+        "y": 95,
+        "label": "DOM",
+        "sublabel": "tree of tags",
+        "capacity": 1500,
+        "symbol": "<html>"
+      },
+      {
+        "id": "cssom",
+        "kind": "step",
+        "x": 190,
+        "y": 200,
+        "label": "CSSOM",
+        "sublabel": "style rules",
+        "capacity": 1500,
+        "symbol": "{ css }"
+      },
+      {
+        "id": "js",
+        "kind": "step",
+        "x": 190,
+        "y": 315,
+        "label": "JavaScript",
+        "sublabel": "can change the page",
+        "capacity": 250,
+        "symbol": "JS"
+      },
+      {
+        "id": "rt",
+        "kind": "step",
+        "x": 330,
+        "y": 200,
+        "label": "Render tree",
+        "sublabel": "only visible parts",
+        "capacity": 2000,
+        "symbol": "tree"
+      },
+      {
+        "id": "lay",
+        "kind": "step",
+        "x": 455,
+        "y": 200,
+        "label": "Layout",
+        "sublabel": "sizes & positions",
+        "capacity": 1200,
+        "symbol": "▭ ▭"
+      },
+      {
+        "id": "paint",
+        "kind": "step",
+        "x": 578,
+        "y": 200,
+        "label": "Paint",
+        "sublabel": "pixels on screen",
+        "capacity": 1500,
+        "symbol": "▦"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "net",
+          "dom",
+          "rt",
+          "lay",
+          "paint"
+        ],
+        "weight": 0.5,
+        "oneWay": true
+      },
+      {
+        "path": [
+          "net",
+          "cssom",
+          "rt",
+          "lay",
+          "paint"
+        ],
+        "weight": 0.3,
+        "oneWay": true
+      },
+      {
+        "path": [
+          "net",
+          "js",
+          "dom",
+          "rt",
+          "lay",
+          "paint"
+        ],
+        "weight": 0.2,
+        "oneWay": true
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "HTML arrives and is **parsed** into the **DOM**, a tree of everything on the page. While parsing, the browser finds `<link>`, `<script>` and `<img>` tags and asks for those files too (more trips, often to a CDN). CSS becomes the **CSSOM**.",
+      "They combine into a **render tree**. **Layout** works out the size and position of every box, then **paint** fills in pixels. JavaScript can change the DOM, which forces layout and paint again. Gold dots here go one way: it’s a pipeline, not a conversation. Push the traffic: JavaScript fills up first."
+    ],
+    "comparison": "**Like flat-pack furniture:** HTML is the parts list, CSS is the picture of how it should look, JavaScript is a helper who may move things around while you build.",
+    "whatBreaksNext": "Part 1 is done! Every step you saw was invented because something broke. Part 2 starts in 1969, with four computers and a crash after two letters.",
+    "gain": {
+      "title": "Try this",
+      "text": "Open DevTools (F12) → **Network** → reload → click a request → **Timing**. You’ll see DNS, Initial connection (TCP), SSL (TLS), Waiting (TTFB) and Content download: Part 1, measured on your own machine."
+    },
+    "realLifeExamples": [
+      "A news site on a cheap phone: the text appears, then the page jumps when an ad loads, then you can’t scroll because a big script is running. Same internet, same server: the **browser** was the bottleneck.",
+      "On a slow phone, a website shows text first, and images appear a moment later. The browser painted what it had, then painted again when the images arrived.",
+      "Typing in a search box that suggests results while you type: JavaScript changes the page on every key, and the browser runs layout and paint again each time."
+    ],
+    "systemDesign": [
+      "Fewer, smaller files load faster: **compress**, bundle, and **lazy-load** images.",
+      "Put JS, CSS and images on a **CDN** with long cache times and versioned names (app.v3.js).",
+      "Front-end speed is part of the system: measure it (Core Web Vitals) just like server speed."
+    ],
+    "watchOut": "A plain `<script>` tag stops the parser until the script is downloaded and run. Use `defer` or `async`, or the page stays blank even on fast internet.",
+    "resources": [
+      {
+        "name": "CPU",
+        "detail": "Parsing, layout, running JavaScript"
+      },
+      {
+        "name": "GPU",
+        "detail": "Painting and compositing layers"
+      },
+      {
+        "name": "Memory",
+        "detail": "The DOM, images and fonts"
+      }
+    ],
+    "words": [
+      {
+        "term": "DOM",
+        "meaning": "Document Object Model: the page as a tree"
+      },
+      {
+        "term": "CSSOM",
+        "meaning": "the style rules as a tree"
+      },
+      {
+        "term": "Render tree",
+        "meaning": "DOM + styles, visible parts only"
+      },
+      {
+        "term": "Layout",
+        "meaning": "working out every box’s size and place"
+      },
+      {
+        "term": "Paint",
+        "meaning": "filling in the pixels"
+      },
+      {
+        "term": "Render-blocking",
+        "meaning": "a file the browser must wait for before drawing"
+      }
+    ],
+    "videos": [
+      {
+        "title": "How browsers render a web page",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=how%20browsers%20render%20web%20page%20critical%20rendering%20path"
+      },
+      {
+        "title": "What happens when you type a URL into your browser?",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20what%20happens%20when%20you%20type%20a%20URL%20into%20your%20browser"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Inside look at modern web browser (part 1)",
+        "source": "Chrome for Developers · illustrated story series",
+        "url": "https://developer.chrome.com/blog/inside-browser-part1"
+      },
+      {
+        "title": "Inside look at modern web browser (part 3): rendering",
+        "source": "Chrome for Developers",
+        "url": "https://developer.chrome.com/blog/inside-browser-part3"
+      }
+    ]
+  }
+}

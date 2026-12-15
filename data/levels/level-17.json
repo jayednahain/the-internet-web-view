@@ -1,0 +1,191 @@
+{
+  "id": 17,
+  "slug": "2015-http-2-many-files-on-one-line",
+  "part": 2,
+  "categoryId": "faster",
+  "title": "2015: **HTTP/2**, many files on one line",
+  "year": 2015,
+  "yearLabel": "2015",
+  "event": "HTTP/2",
+  "subtitle": "Problem: pages need dozens of files",
+  "category": {
+    "id": "faster",
+    "name": "Faster",
+    "part": 2
+  },
+  "cost": "**Saves:** many round trips on pages with dozens of files",
+  "simulation": {
+    "startTraffic": 400,
+    "unit": "files / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 60,
+        "y": 200,
+        "label": "Browser"
+      },
+      {
+        "id": "pipe",
+        "kind": "router",
+        "x": 260,
+        "y": 200,
+        "label": "1 TCP connection",
+        "sublabel": "many streams inside",
+        "capacity": 1500,
+        "dropsWhenFull": true
+      },
+      {
+        "id": "f1",
+        "kind": "file",
+        "x": 470,
+        "y": 65,
+        "label": "page.html",
+        "symbol": "</>"
+      },
+      {
+        "id": "f2",
+        "kind": "file",
+        "x": 470,
+        "y": 155,
+        "label": "style.css",
+        "symbol": "{ }"
+      },
+      {
+        "id": "f3",
+        "kind": "file",
+        "x": 470,
+        "y": 245,
+        "label": "app.js",
+        "symbol": "JS"
+      },
+      {
+        "id": "f4",
+        "kind": "file",
+        "x": 470,
+        "y": 335,
+        "label": "photo.jpg",
+        "symbol": "IMG"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "pipe",
+          "f1"
+        ],
+        "weight": 0.15
+      },
+      {
+        "path": [
+          "u",
+          "pipe",
+          "f2"
+        ],
+        "weight": 0.2
+      },
+      {
+        "path": [
+          "u",
+          "pipe",
+          "f3"
+        ],
+        "weight": 0.3
+      },
+      {
+        "path": [
+          "u",
+          "pipe",
+          "f4"
+        ],
+        "weight": 0.35
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "**The problem:** with HTTP/1.1 a connection asks for one file and waits for it before the next. Browsers opened about six connections per site to cope, and files still queued.",
+      "**The invention:** Google experimented with **SPDY** (2009); it became **HTTP/2** (RFC 7540, **May 2015**). Many requests now travel **at the same time over one connection**, as numbered **streams** (multiplexing), and repeated headers are compressed. One handshake, all files at once."
+    ],
+    "comparison": "**Before:** six checkout lanes, one item each, everyone waiting. **After:** one conveyor belt carrying everyone’s items at once, each with a label.",
+    "whatBreaksNext": "All streams share **one TCP connection**. If a single packet is lost, TCP holds back everything after it until it’s resent, so **every** file waits. Push past 1,500 and imagine every file stuck behind one red dot.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "One connection instead of six: one TCP and TLS handshake, and no queue of files waiting their turn."
+    },
+    "realLifeExamples": [
+      "A supermarket with one cashier who must finish one customer before starting the next is HTTP/1.1. One cashier scanning items from many baskets at once, each item labelled with its basket, is HTTP/2. But if the belt jams on one item, every basket waits; that’s TCP head-of-line blocking.",
+      "A news site with 80 small files (images, ads, scripts) loads much faster on HTTP/2, because the browser asks for all of them at once on one connection.",
+      "Copying many small files to a USB stick is slower than one big file, because each one has its own start-up cost. HTTP/1.1 had the same problem with many small web files."
+    ],
+    "systemDesign": [
+      "Turn on **HTTP/2**; most load balancers and CDNs already do it by default.",
+      "**gRPC**, used between microservices, runs on HTTP/2; that’s one reason it’s fast.",
+      "Old tricks (splitting files over many domains, image sprites) are no longer needed."
+    ],
+    "watchOut": "Old HTTP/1.1 tricks (joining all images into one sprite, spreading files over many domains) are no longer needed and can make HTTP/2 slower.",
+    "resources": [
+      {
+        "name": "Connection",
+        "detail": "One per site instead of ~6"
+      },
+      {
+        "name": "Headers",
+        "detail": "Compressed (HPACK)"
+      },
+      {
+        "name": "TCP",
+        "detail": "Still one ordered stream underneath"
+      }
+    ],
+    "words": [
+      {
+        "term": "HTTP/1.1",
+        "meaning": "one request at a time per connection"
+      },
+      {
+        "term": "Multiplexing",
+        "meaning": "many conversations mixed on one line"
+      },
+      {
+        "term": "Stream",
+        "meaning": "one request/response inside the connection"
+      },
+      {
+        "term": "SPDY",
+        "meaning": "Google’s experiment that became HTTP/2"
+      },
+      {
+        "term": "Head-of-line blocking",
+        "meaning": "one lost piece holds up everything behind it"
+      }
+    ],
+    "videos": [
+      {
+        "title": "HTTP/1 to HTTP/2 to HTTP/3",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20HTTP%2F1%20to%20HTTP%2F2%20to%20HTTP%2F3"
+      },
+      {
+        "title": "HTTP/2 explained",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=HTTP%2F2%20multiplexing%20explained"
+      }
+    ],
+    "reading": [
+      {
+        "title": "HTTP/2 vs. HTTP/1.1",
+        "source": "Cloudflare Learning Center · easy article",
+        "url": "https://www.cloudflare.com/learning/performance/http2-vs-http1.1/"
+      },
+      {
+        "title": "HTTP/2",
+        "source": "High Performance Browser Networking · free book chapter",
+        "url": "https://hpbn.co/http2/"
+      }
+    ]
+  }
+}

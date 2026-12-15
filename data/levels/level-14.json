@@ -1,0 +1,183 @@
+{
+  "id": 14,
+  "slug": "1998-cdns-bring-copies-closer",
+  "part": 2,
+  "categoryId": "the-web",
+  "title": "1998: **CDNs** bring copies closer",
+  "year": 1998,
+  "yearLabel": "1998",
+  "event": "CDN",
+  "subtitle": "Problem: far away is slow, and crowds crash sites",
+  "category": {
+    "id": "the-web",
+    "name": "The Web",
+    "part": 2
+  },
+  "cost": "**Dhaka → US server:** about 250 ms per round trip · **→ Singapore edge:** about 50 ms",
+  "simulation": {
+    "startTraffic": 600,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u1",
+        "kind": "users",
+        "x": 50,
+        "y": 110,
+        "label": "Asia",
+        "sublabel": "users"
+      },
+      {
+        "id": "u2",
+        "kind": "users",
+        "x": 50,
+        "y": 300,
+        "label": "Europe",
+        "sublabel": "users"
+      },
+      {
+        "id": "e1",
+        "kind": "cdn",
+        "x": 230,
+        "y": 110,
+        "label": "Edge: Singapore",
+        "sublabel": "copies of files",
+        "capacity": 5000
+      },
+      {
+        "id": "e2",
+        "kind": "cdn",
+        "x": 230,
+        "y": 300,
+        "label": "Edge: Frankfurt",
+        "sublabel": "copies of files",
+        "capacity": 5000
+      },
+      {
+        "id": "o",
+        "kind": "server",
+        "x": 520,
+        "y": 200,
+        "label": "Origin",
+        "sublabel": "the real server, in the USA",
+        "capacity": 200
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u1",
+          "e1"
+        ],
+        "weight": 0.42
+      },
+      {
+        "path": [
+          "u2",
+          "e2"
+        ],
+        "weight": 0.42
+      },
+      {
+        "path": [
+          "u1",
+          "e1",
+          "o"
+        ],
+        "weight": 0.08
+      },
+      {
+        "path": [
+          "u2",
+          "e2",
+          "o"
+        ],
+        "weight": 0.08
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "**The problem:** in the late 1990s people joked that WWW meant “World Wide Wait”. Popular sites crashed when crowds arrived all at once (a **flash crowd**), and users far from the server waited for every file to cross oceans.",
+      "**The invention:** **Akamai**, founded in **1998** by MIT’s Tom Leighton and Danny Lewin, put copies of websites’ files on servers inside networks all over the world. DNS sends each user to a nearby **edge server**; only cache misses go back to the **origin**. Today Cloudflare, Akamai, Amazon CloudFront and Fastly do this for a huge share of the Web."
+    ],
+    "comparison": "**Like local warehouses:** instead of shipping every order from one factory abroad, popular items wait in a warehouse in your city.",
+    "whatBreaksNext": "The internet grew so fast it started running out of something basic: **addresses**. IPv4 only has about 4.3 billion.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "Shorter distance means fewer milliseconds per round trip, and a page needs many round trips. The origin is also shielded from crowds: here 84% of requests never reach it."
+    },
+    "realLifeExamples": [
+      "You open a popular cricket highlight on YouTube and it starts instantly: it probably came from a cache server near you, not from the USA. An old, rarely watched video may buffer first, because it has to come from further away (a cache miss).",
+      "Netflix keeps copies of popular shows on servers placed inside ISPs around the world, so a new episode streams from nearby, not from the USA.",
+      "During a big cricket match, millions open the score site at once. The CDN answers most of them, so the site’s own server doesn’t crash."
+    ],
+    "systemDesign": [
+      "Use a **CDN** for files and media from day one: cheap, and a huge speed-up.",
+      "The key number is the **cache hit ratio**; versioned file names avoid stale copies.",
+      "A CDN also soaks up traffic spikes and attacks (**DDoS**) before they reach your servers."
+    ],
+    "watchOut": "When a big CDN has an outage, thousands of sites go down together. In June 2021 a problem at Fastly took many big news and shopping sites offline for about an hour.",
+    "resources": [
+      {
+        "name": "Edge servers",
+        "detail": "Disk and RAM in hundreds of cities"
+      },
+      {
+        "name": "Origin",
+        "detail": "Only handles cache misses"
+      },
+      {
+        "name": "DNS",
+        "detail": "Points each user to a nearby edge"
+      }
+    ],
+    "words": [
+      {
+        "term": "CDN",
+        "meaning": "Content Delivery Network: copies of files near users"
+      },
+      {
+        "term": "Edge server",
+        "meaning": "a CDN server close to users"
+      },
+      {
+        "term": "Origin",
+        "meaning": "your own server, the true source"
+      },
+      {
+        "term": "Flash crowd",
+        "meaning": "a sudden rush of visitors"
+      },
+      {
+        "term": "Cache hit ratio",
+        "meaning": "share of requests answered by the edge"
+      }
+    ],
+    "videos": [
+      {
+        "title": "What is a CDN?",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20what%20is%20a%20CDN"
+      },
+      {
+        "title": "How Akamai started the CDN",
+        "channel": "history",
+        "url": "https://www.youtube.com/results?search_query=Akamai%20history%20Danny%20Lewin%20Tom%20Leighton%20CDN"
+      }
+    ],
+    "reading": [
+      {
+        "title": "What is a CDN?",
+        "source": "Cloudflare Learning Center · easy article",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+      },
+      {
+        "title": "Summary of June 8 outage",
+        "source": "Fastly blog · real story of a CDN outage",
+        "url": "https://www.fastly.com/blog/summary-of-june-8-outage"
+      }
+    ]
+  }
+}

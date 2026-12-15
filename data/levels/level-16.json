@@ -1,0 +1,174 @@
+{
+  "id": 16,
+  "slug": "2001-2019-the-internet-in-your-pocket",
+  "part": 2,
+  "categoryId": "everyone-everywhere",
+  "title": "2001–2019: the internet in your **pocket**",
+  "year": 2007,
+  "yearLabel": "2001–2019",
+  "event": "Mobile internet",
+  "subtitle": "Problem: wires don’t move",
+  "category": {
+    "id": "everyone-everywhere",
+    "name": "Everyone, everywhere",
+    "part": 2
+  },
+  "cost": "**Radio:** adds delay to every round trip, and waking the radio can add 100 ms+",
+  "simulation": {
+    "startTraffic": 300,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "p1",
+        "kind": "phone",
+        "x": 60,
+        "y": 110,
+        "label": "Phones"
+      },
+      {
+        "id": "p2",
+        "kind": "phone",
+        "x": 60,
+        "y": 290,
+        "label": "Phones"
+      },
+      {
+        "id": "t1",
+        "kind": "tower",
+        "x": 210,
+        "y": 110,
+        "label": "Cell tower",
+        "capacity": 400
+      },
+      {
+        "id": "t2",
+        "kind": "tower",
+        "x": 210,
+        "y": 290,
+        "label": "Cell tower",
+        "capacity": 400
+      },
+      {
+        "id": "core",
+        "kind": "isp",
+        "x": 390,
+        "y": 200,
+        "label": "Operator core",
+        "sublabel": "gateway + CGNAT",
+        "capacity": 3000
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 575,
+        "y": 200,
+        "label": "Server"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "p1",
+          "t1",
+          "core",
+          "s"
+        ],
+        "weight": 0.5
+      },
+      {
+        "path": [
+          "p2",
+          "t2",
+          "core",
+          "s"
+        ],
+        "weight": 0.5
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "**The problem:** the internet was built for desks and cables. People wanted it everywhere.",
+      "**The inventions:** phones talk by radio to a **cell tower**, which passes packets into the mobile operator’s **core network** and out to the internet. **3G** (Japan, 2001) made mobile data usable; the **iPhone** (2007) made the full Web on a phone normal; **4G LTE** (first launched December 2009, Stockholm and Oslo) made video easy; **5G** (2019) cut delay and added capacity. Today most people reach the internet mainly through a phone."
+    ],
+    "comparison": "**Like a walkie-talkie to the nearest post office:** the last few hundred metres are radio, then it’s the same cables and routers as everyone else.",
+    "whatBreaksNext": "Pages became huge: often 50–100 files each. With HTTP/1.1 each connection fetches one file at a time, and on mobile every extra round trip hurts.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "When you move, your phone hands over from tower to tower (**handover**) without dropping the call. Push the slider: towers fill up first, like a stadium where everyone posts at once."
+    },
+    "realLifeExamples": [
+      "At a crowded stadium or a big Eid gathering, everyone has full signal bars but nothing loads, because the tower is overloaded. Or on a bus, switching between towers, the app keeps saying “Connecting…”.",
+      "Uploading a photo on mobile data in a moving car: it gets stuck at 90%, then finishes later. The connection dropped while you switched towers, and the app retried.",
+      "Food delivery apps show the rider moving on a map. The rider’s phone sends small updates often, so the app works even on weak signal."
+    ],
+    "systemDesign": [
+      "Design for **bad networks**: timeouts, retries, offline mode, show cached data first.",
+      "Round trips cost more on mobile, so **batch API calls** and send only the data needed.",
+      "Use **push notifications** instead of the app asking “anything new?” every few seconds; it saves battery and servers."
+    ],
+    "watchOut": "Radio adds delay and loss even with full bars. And when you walk from Wi-Fi to 4G, your **IP address changes**, so every TCP connection breaks and must start again (HTTP/3 fixes this, level 18).",
+    "resources": [
+      {
+        "name": "Radio spectrum",
+        "detail": "Limited and shared by everyone nearby"
+      },
+      {
+        "name": "Towers",
+        "detail": "Capacity per area"
+      },
+      {
+        "name": "Battery",
+        "detail": "Radio use drains it"
+      }
+    ],
+    "words": [
+      {
+        "term": "Cell tower",
+        "meaning": "a base station that talks to phones by radio"
+      },
+      {
+        "term": "3G / 4G / 5G",
+        "meaning": "generations of mobile networks"
+      },
+      {
+        "term": "LTE",
+        "meaning": "the technology behind 4G"
+      },
+      {
+        "term": "Handover",
+        "meaning": "moving a connection from one tower to the next"
+      },
+      {
+        "term": "Mobile operator",
+        "meaning": "the company that runs the towers and core"
+      }
+    ],
+    "videos": [
+      {
+        "title": "How do cell towers work?",
+        "channel": "Branch Education",
+        "url": "https://www.youtube.com/results?search_query=Branch%20Education%20how%20do%20cell%20towers%20work"
+      },
+      {
+        "title": "5G explained",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=5G%20explained%20simply"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Mobile networks",
+        "source": "High Performance Browser Networking · free book chapter",
+        "url": "https://hpbn.co/mobile-networks/"
+      },
+      {
+        "title": "Optimizing for mobile networks",
+        "source": "High Performance Browser Networking",
+        "url": "https://hpbn.co/optimizing-for-mobile-networks/"
+      }
+    ]
+  }
+}

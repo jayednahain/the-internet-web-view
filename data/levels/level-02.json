@@ -1,0 +1,194 @@
+{
+  "id": 2,
+  "slug": "cut-it-into-packets",
+  "part": 1,
+  "categoryId": "travel",
+  "title": "Cut it into **packets**",
+  "subtitle": "Small numbered pieces, many roads",
+  "category": {
+    "id": "travel",
+    "name": "Travel",
+    "part": 1
+  },
+  "cost": "**Size:** a 2 MB page ≈ 1,400 packets of ~1,500 bytes",
+  "simulation": {
+    "startTraffic": 300,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 60,
+        "y": 200,
+        "label": "You"
+      },
+      {
+        "id": "r1",
+        "kind": "router",
+        "x": 225,
+        "y": 110,
+        "label": "Router A",
+        "capacity": 600
+      },
+      {
+        "id": "r2",
+        "kind": "router",
+        "x": 225,
+        "y": 290,
+        "label": "Router B",
+        "capacity": 600
+      },
+      {
+        "id": "r3",
+        "kind": "router",
+        "x": 415,
+        "y": 110,
+        "label": "Router C",
+        "capacity": 600
+      },
+      {
+        "id": "r4",
+        "kind": "router",
+        "x": 415,
+        "y": 290,
+        "label": "Router D",
+        "capacity": 600
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 575,
+        "y": 200,
+        "label": "Server",
+        "sublabel": "puts packets back in order"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "r1",
+          "r3",
+          "s"
+        ],
+        "weight": 0.35
+      },
+      {
+        "path": [
+          "u",
+          "r2",
+          "r4",
+          "s"
+        ],
+        "weight": 0.35
+      },
+      {
+        "path": [
+          "u",
+          "r1",
+          "r4",
+          "s"
+        ],
+        "weight": 0.15
+      },
+      {
+        "path": [
+          "u",
+          "r2",
+          "r3",
+          "s"
+        ],
+        "weight": 0.15
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "Every message (your request, and the page coming back) is cut into small pieces called **packets**, usually up to about 1,500 bytes each.",
+      "Each packet carries a small label, the **header**: the *from* and *to* IP addresses and some numbers. Packets travel on their own, may take different roads, and can arrive out of order. The other side puts them back together."
+    ],
+    "comparison": "**Like moving house:** you don’t carry the house. You pack numbered boxes, put them on different trucks, and unpack them in order at the new place.",
+    "whatBreaksNext": "Who decides which road each packet takes? There are millions of networks and nobody has one map of all of them.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "Many people’s packets share the same wires at the same time, and if one road breaks, packets simply take another. This idea, **packet switching**, is the heart of the internet (you’ll meet its inventors in level 9)."
+    },
+    "realLifeExamples": [
+      "You send a 10-page document on WhatsApp as 10 photos. They may arrive as 3, 1, 2…, but your friend still reads them in page order because each page is numbered. If photo 2 fails, you resend only photo 2, not all 10.",
+      "Downloading a big game update on Wi-Fi: the progress bar moves in small jumps. Each jump is thousands of packets arriving and being put together.",
+      "On a video call, the picture sometimes freezes for a second and then jumps ahead. Some packets were late or lost, and the app skipped them to stay live."
+    ],
+    "systemDesign": [
+      "Big responses = many packets. **Smaller responses** (compression, pagination, sending only needed fields) are faster.",
+      "Any network call can be lost or slow, so every call in your design needs a **timeout** and a **retry** plan.",
+      "Everyone shares the wires: a server’s **network bandwidth** is a real limit, just like CPU."
+    ],
+    "watchOut": "IP is “**best effort**”: packets can be lost, copied twice or arrive out of order, and IP itself does nothing about it. Something on top must fix that: TCP, level 5.",
+    "resources": [
+      {
+        "name": "Header",
+        "detail": "About 20–40 bytes of every packet"
+      },
+      {
+        "name": "Routers",
+        "detail": "Read each packet’s address"
+      },
+      {
+        "name": "Wires",
+        "detail": "Shared by everyone’s packets"
+      }
+    ],
+    "words": [
+      {
+        "term": "Packet",
+        "meaning": "a small piece of a message with an address label"
+      },
+      {
+        "term": "Header",
+        "meaning": "the label: from, to, and some numbers"
+      },
+      {
+        "term": "IP",
+        "meaning": "Internet Protocol: the addressing and delivery rules"
+      },
+      {
+        "term": "Packet switching",
+        "meaning": "sending data as packets on shared lines"
+      },
+      {
+        "term": "MTU",
+        "meaning": "the biggest packet a link allows, often 1,500 bytes"
+      },
+      {
+        "term": "Best effort",
+        "meaning": "IP tries, but doesn’t promise delivery"
+      }
+    ],
+    "videos": [
+      {
+        "title": "The Internet: Packets, Routing & Reliability",
+        "channel": "Code.org",
+        "url": "https://www.youtube.com/results?search_query=code.org%20the%20internet%20packets%20routing%20and%20reliability"
+      },
+      {
+        "title": "What is a packet?",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=what%20is%20a%20network%20packet%20explained"
+      }
+    ],
+    "reading": [
+      {
+        "title": "What is a packet?",
+        "source": "Cloudflare Learning Center · easy article",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-packet/"
+      },
+      {
+        "title": "How does the Internet work? (packets part)",
+        "source": "Cloudflare Learning Center",
+        "url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
+      }
+    ]
+  }
+}

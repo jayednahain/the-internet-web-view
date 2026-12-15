@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "title": "See a DNS answer",
+      "description": "Ask for a name’s IP address.",
+      "levelId": 1,
+      "command": "nslookup example.com"
+    },
+    {
+      "title": "Time a round trip",
+      "description": "Each line shows how long a packet takes there and back.",
+      "levelId": 4,
+      "command": "ping google.com"
+    },
+    {
+      "title": "See every hop",
+      "description": "Windows. On Mac or Linux type traceroute instead.",
+      "levelId": 3,
+      "command": "tracert google.com"
+    },
+    {
+      "title": "See status code and headers",
+      "description": "Look for “HTTP/2 200” or similar on the first line.",
+      "levelId": 7,
+      "command": "curl -I https://example.com"
+    },
+    {
+      "title": "Check the lock",
+      "description": "Click the icon left of the address bar → connection is secure → certificate. Who signed it, and when does it expire?",
+      "levelId": 6
+    },
+    {
+      "title": "Find HTTP/2 and HTTP/3",
+      "description": "DevTools (F12) → Network → right-click a column header → tick Protocol. h2 = HTTP/2, h3 = HTTP/3.",
+      "levelId": 18
+    },
+    {
+      "title": "Find your cables",
+      "description": "Open submarinecablemap.com and search “Cox’s Bazar” or “Kuakata”.",
+      "levelId": 4
+    }
+  ]
+}

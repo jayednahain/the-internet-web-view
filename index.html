@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The internet, level by level</title>
+  <meta name="claude:search" content="An interactive beginner course on how the internet works, in nineteen animated levels. Part 1 follows one click through DNS, packets, routers, undersea cables, TCP, TLS, the server and the browser; Part 2 tells how problems led to inventions from ARPANET in 1969 to HTTP/3. Each level has a dark animated diagram with gold request dots, a traffic slider, plain-English notes, real-life examples, system design takeaways, videos and reading links, plus a glossary and timeline.">
+  <meta name="description" content="Follow one click across the internet, then see how each part was invented, from ARPANET (1969) to HTTP/3 (2022).">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@300;600&display=swap" rel="stylesheet">
+
+  <!-- Styles: tokens → base → layout → components -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- ===== Header (static) ===== -->
+  <header class="hero">
+    <h1 class="hero__title">One <b>click</b>, all the way around the world.</h1>
+    <p class="hero__intro">Part 1 follows a single click from your finger to a finished page. Part 2 shows how each piece was invented, because something kept breaking. Move the traffic slider and watch which part fills up first.</p>
+    <p class="hero__companion">Companion to <a href="https://claude.ai/artifact/1zo8NuWfZQHvHoWGZng2nc" target="_blank" rel="noopener">System design, level by level</a>.</p>
+    <ul class="legend" aria-label="Colour legend">
+      <li><i class="dot dot--request"></i>request</li>
+      <li><i class="dot dot--response"></i>response</li>
+      <li><i class="dot dot--hello"></i>handshake (no data yet)</li>
+      <li><i class="dot dot--ok"></i>fine</li>
+      <li><i class="dot dot--busy"></i>busy</li>
+      <li><i class="dot dot--hot"></i>overloaded / dropped</li>
+    </ul>
+  </header>
+
+  <p class="status" id="status" role="status">Loading the course…</p>
+
+  <!-- ===== App (filled by js/main.js) ===== -->
+  <div id="app" hidden>
+
+    <main class="lesson">
+      <!-- Stage: progress, title, diagram, traffic slider -->
+      <section class="stage" aria-label="Animated diagram">
+        <div class="progress" id="progress"></div>
+        <h2 class="stage__title" id="level-title"></h2>
+        <p class="stage__subtitle" id="level-subtitle"></p>
+        <div id="track"></div>
+
+        <svg class="diagram" id="diagram" viewBox="0 0 640 400" role="img" aria-label="Diagram of this level">
+          <g id="layer-edges"></g>
+          <g id="layer-nodes"></g>
+          <g id="layer-dots"></g>
+        </svg>
+        <p class="stage__cost" id="cost"></p>
+
+        <div class="controls">
+          <div class="controls__row">
+            <span>Traffic: <strong id="traffic-value"></strong></span>
+            <strong id="bottleneck"></strong>
+          </div>
+          <input type="range" class="controls__slider" id="traffic" min="0" max="100" value="30" aria-label="Traffic">
+          <div class="controls__nav">
+            <button type="button" class="btn" id="prev">← Back</button>
+            <button type="button" class="btn btn--primary" id="next">Next level →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: explanation for the current level -->
+      <section class="panel" id="panel" aria-live="polite"></section>
+    </main>
+
+    <section class="section" aria-labelledby="path-title">
+      <h2 class="section__title" id="path-title">Your learning path</h2>
+      <p class="section__intro">Do one level a day. Tick “I can explain this level” when you’re done.</p>
+      <div id="path"></div>
+    </section>
+
+    <section class="section" aria-labelledby="timeline-title">
+      <h2 class="section__title" id="timeline-title">Timeline: problem → invention</h2>
+      <p class="section__intro">Every date in Part 2 on one list. Tap a row to open its level.</p>
+      <div class="events" id="events"></div>
+    </section>
+
+    <section class="section" aria-labelledby="glossary-title">
+      <h2 class="section__title" id="glossary-title">Glossary</h2>
+      <p class="section__intro">Every word from the course. Tap a level to jump there.</p>
+      <div class="glossary__tools">
+        <label class="search">
+          <span class="visually-hidden">Search words</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+          <input type="search" id="glossary-search" placeholder="Search words" autocomplete="off">
+        </label>
+        <div class="chips" id="glossary-filters" role="group" aria-label="Filter by part"></div>
+      </div>
+      <p class="glossary__count" id="glossary-count"></p>
+      <div class="glossary__list" id="glossary-list"></div>
+    </section>
+
+    <section class="section" aria-labelledby="try-title">
+      <h2 class="section__title" id="try-title">Try it on your own computer</h2>
+      <p class="section__intro">Every level is real. Open a terminal (Windows: search “cmd”; Mac: Terminal) and watch it happen.</p>
+      <div class="tries" id="tries"></div>
+
+      <div class="more">
+        <div>
+          <h3>Go deeper</h3>
+          <ul>
+            <li><a href="https://www.youtube.com/results?search_query=code.org+how+the+internet+works+playlist" target="_blank" rel="noopener">Code.org: How the Internet Works</a> — short videos with Vint Cerf, co-inventor of TCP/IP</li>
+            <li><a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">Cloudflare Learning Center</a> — clear free articles on DNS, TLS, CDNs and more</li>
+            <li><a href="https://hpbn.co/" target="_blank" rel="noopener">High Performance Browser Networking</a> — free online book by Ilya Grigorik</li>
+            <li><a href="https://www.submarinecablemap.com/" target="_blank" rel="noopener">Submarine Cable Map</a> — every undersea cable, by TeleGeography</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Then go back to system design</h3>
+          <ul>
+            <li><a href="https://claude.ai/artifact/1zo8NuWfZQHvHoWGZng2nc" target="_blank" rel="noopener">System design, level by level</a> — level 7 here (“The server answers”) is where that course begins</li>
+            <li><i>Computer Networking: A Top-Down Approach</i> by Kurose and Ross — the classic textbook, in the same order as Part 1</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">The traffic numbers, capacities and millisecond estimates in the diagrams are teaching numbers, chosen so each idea shows up clearly; real values depend on your network and distance. Dates and statistics were checked against primary sources in December 2026. Video buttons open a YouTube search for the named video, so you always land on the current upload.</p>
+    </section>
+  </div>
+
+  <!-- ES module: loads js/api.js, components, etc. Needs a local server (see README). -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

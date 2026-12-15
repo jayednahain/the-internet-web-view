@@ -1,0 +1,182 @@
+{
+  "id": 3,
+  "slug": "routers-and-isps",
+  "part": 1,
+  "categoryId": "travel",
+  "title": "Routers and **ISPs**",
+  "subtitle": "Hop by hop, network to network",
+  "category": {
+    "id": "travel",
+    "name": "Travel",
+    "part": 1
+  },
+  "cost": "**Each hop:** under 1 ms to decide · a trip is often 10–20 hops",
+  "simulation": {
+    "startTraffic": 400,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 50,
+        "y": 200,
+        "label": "You"
+      },
+      {
+        "id": "home",
+        "kind": "nat",
+        "x": 160,
+        "y": 200,
+        "label": "Home router",
+        "sublabel": "Wi-Fi",
+        "capacity": 2500
+      },
+      {
+        "id": "isp",
+        "kind": "isp",
+        "x": 300,
+        "y": 200,
+        "label": "Your ISP",
+        "sublabel": "drops when full",
+        "capacity": 1500,
+        "dropsWhenFull": true
+      },
+      {
+        "id": "ixp",
+        "kind": "router",
+        "x": 445,
+        "y": 105,
+        "label": "Exchange (IXP)",
+        "sublabel": "networks meet",
+        "capacity": 8000
+      },
+      {
+        "id": "tr",
+        "kind": "router",
+        "x": 445,
+        "y": 295,
+        "label": "Transit network",
+        "sublabel": "a big carrier",
+        "capacity": 8000
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 580,
+        "y": 200,
+        "label": "Server’s network"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "home",
+          "isp",
+          "ixp",
+          "s"
+        ],
+        "weight": 0.6
+      },
+      {
+        "path": [
+          "u",
+          "home",
+          "isp",
+          "tr",
+          "s"
+        ],
+        "weight": 0.4
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "A **router** is a junction. It reads a packet’s address, checks its **routing table**, and passes the packet to the next router that is closer. It doesn’t know the whole route, only the next step.",
+      "Your first hop is your home Wi-Fi router. Next is your **ISP** (Internet Service Provider), the company you pay. ISPs connect to each other at **exchange points (IXPs)**, or pay bigger **transit** networks to carry traffic. Between networks, routers tell each other “I can reach these addresses” using **BGP**."
+    ],
+    "comparison": "**Like a parcel through sorting centres:** each centre only knows “for that city, put it on this truck”. Nobody plans the whole route in advance.",
+    "whatBreaksNext": "To reach a server on another continent, the packets must cross an ocean. How?",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "Nobody runs the internet. Tens of thousands of independent networks agree to carry each other’s packets, and BGP lets them find routes automatically, even when a link fails."
+    },
+    "realLifeExamples": [
+      "A courier parcel from Dhaka to Chattogram: local branch → Dhaka hub → Chattogram hub → local branch → your door. No branch knows the whole route, only the next stop. During Eid rush the hubs overflow and parcels wait or get lost. That’s a busy router at peak hour.",
+      "Rickshaws in Dhaka traffic: each driver only decides the next turn, not the whole route. If one road is blocked, they take another lane. Routers do the same for packets.",
+      "Your internet is fast at 10 am but slow at 10 pm. Everyone in your area is streaming at night, so routers and links at your ISP are full and start queuing and dropping packets."
+    ],
+    "systemDesign": [
+      "Your users reach you through many networks **you don’t control**: expect changing delay and some loss.",
+      "Put servers **close to users** (choose the right region) to cut hops and delay.",
+      "Design for the **peak** (evenings, holidays, sales), not the average."
+    ],
+    "watchOut": "When a router’s queue is full, it simply **drops** packets. That’s normal on the internet. Push the slider past about 1,500: red dots vanish at the ISP. It’s why video calls stutter at busy evening hours.",
+    "resources": [
+      {
+        "name": "Router chips",
+        "detail": "Very fast address lookups"
+      },
+      {
+        "name": "Router memory",
+        "detail": "A queue (buffer) for waiting packets"
+      },
+      {
+        "name": "Links",
+        "detail": "Fibre, copper or radio between routers"
+      }
+    ],
+    "words": [
+      {
+        "term": "Router",
+        "meaning": "a device that forwards packets one step closer"
+      },
+      {
+        "term": "ISP",
+        "meaning": "Internet Service Provider: your link to the internet"
+      },
+      {
+        "term": "Hop",
+        "meaning": "one router-to-router step"
+      },
+      {
+        "term": "Routing table",
+        "meaning": "a router’s list of “for these addresses, go that way”"
+      },
+      {
+        "term": "IXP",
+        "meaning": "Internet Exchange Point: where networks connect"
+      },
+      {
+        "term": "BGP",
+        "meaning": "how networks tell each other which addresses they can reach"
+      }
+    ],
+    "videos": [
+      {
+        "title": "How does the internet work? (ISPs, IXPs)",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=how%20internet%20works%20ISP%20IXP%20tier%201%20networks%20explained"
+      },
+      {
+        "title": "What is BGP?",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=BGP%20explained%20simply"
+      }
+    ],
+    "reading": [
+      {
+        "title": "What is routing?",
+        "source": "Cloudflare Learning Center · easy article",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-routing/"
+      },
+      {
+        "title": "What is BGP?",
+        "source": "Cloudflare Learning Center · how networks find each other",
+        "url": "https://www.cloudflare.com/learning/security/glossary/what-is-bgp/"
+      }
+    ]
+  }
+}

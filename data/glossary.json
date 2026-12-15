@@ -1,0 +1,718 @@
+{
+  "terms": [
+    {
+      "term": "URL",
+      "meaning": "the full address of a page: how + who + which",
+      "levelId": 0,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "Domain name",
+      "meaning": "the human name, like example.com",
+      "levelId": 0,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "IP address",
+      "meaning": "the number the network really delivers to",
+      "levelId": 0,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "Protocol",
+      "meaning": "agreed rules for talking, like HTTP or TCP",
+      "levelId": 0,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "Client / server",
+      "meaning": "the one who asks / the one who answers",
+      "levelId": 0,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "DNS",
+      "meaning": "Domain Name System: turns names into IP numbers",
+      "levelId": 1,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "Resolver",
+      "meaning": "the server that does the asking for you",
+      "levelId": 1,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "Root server",
+      "meaning": "the top of the DNS tree",
+      "levelId": 1,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "TLD",
+      "meaning": "top-level domain: .com, .org, .bd",
+      "levelId": 1,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "Name server",
+      "meaning": "the server that holds the real answer for a domain",
+      "levelId": 1,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "TTL",
+      "meaning": "how long an answer may be remembered",
+      "levelId": 1,
+      "part": 1,
+      "categoryId": "find-it"
+    },
+    {
+      "term": "Packet",
+      "meaning": "a small piece of a message with an address label",
+      "levelId": 2,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Header",
+      "meaning": "the label: from, to, and some numbers",
+      "levelId": 2,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "IP",
+      "meaning": "Internet Protocol: the addressing and delivery rules",
+      "levelId": 2,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Packet switching",
+      "meaning": "sending data as packets on shared lines",
+      "levelId": 2,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "MTU",
+      "meaning": "the biggest packet a link allows, often 1,500 bytes",
+      "levelId": 2,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Best effort",
+      "meaning": "IP tries, but doesn’t promise delivery",
+      "levelId": 2,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Router",
+      "meaning": "a device that forwards packets one step closer",
+      "levelId": 3,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "ISP",
+      "meaning": "Internet Service Provider: your link to the internet",
+      "levelId": 3,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Hop",
+      "meaning": "one router-to-router step",
+      "levelId": 3,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Routing table",
+      "meaning": "a router’s list of “for these addresses, go that way”",
+      "levelId": 3,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "IXP",
+      "meaning": "Internet Exchange Point: where networks connect",
+      "levelId": 3,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "BGP",
+      "meaning": "how networks tell each other which addresses they can reach",
+      "levelId": 3,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Submarine cable",
+      "meaning": "a fibre cable laid on the sea floor",
+      "levelId": 4,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Fibre optic",
+      "meaning": "glass that carries data as light",
+      "levelId": 4,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Landing station",
+      "meaning": "the building where a sea cable meets land",
+      "levelId": 4,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Bandwidth",
+      "meaning": "how much data per second a link can carry",
+      "levelId": 4,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Latency",
+      "meaning": "how long one trip takes",
+      "levelId": 4,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "Tbps",
+      "meaning": "terabits per second: a trillion bits each second",
+      "levelId": 4,
+      "part": 1,
+      "categoryId": "travel"
+    },
+    {
+      "term": "TCP",
+      "meaning": "turns lost, jumbled packets into a perfect stream",
+      "levelId": 5,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "Handshake",
+      "meaning": "SYN, SYN-ACK, ACK: agree to talk first",
+      "levelId": 5,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "ACK",
+      "meaning": "“I got it” message",
+      "levelId": 5,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "Retransmission",
+      "meaning": "sending a lost packet again",
+      "levelId": 5,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "UDP",
+      "meaning": "the simple, no-guarantee alternative to TCP",
+      "levelId": 5,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "Port",
+      "meaning": "a number that picks the program, e.g. 443 for HTTPS",
+      "levelId": 5,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "HTTPS",
+      "meaning": "HTTP inside a TLS-encrypted connection",
+      "levelId": 6,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "TLS",
+      "meaning": "Transport Layer Security, the lock itself",
+      "levelId": 6,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "Certificate",
+      "meaning": "a signed digital ID for a website",
+      "levelId": 6,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "Certificate Authority",
+      "meaning": "a trusted organisation that signs certificates",
+      "levelId": 6,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "Encryption",
+      "meaning": "scrambling data so only the right key can read it",
+      "levelId": 6,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "Key exchange",
+      "meaning": "agreeing on a secret key in public, safely",
+      "levelId": 6,
+      "part": 1,
+      "categoryId": "talk-safely"
+    },
+    {
+      "term": "HTTP request",
+      "meaning": "the question: method + path + headers",
+      "levelId": 7,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "Method",
+      "meaning": "GET (read), POST (send), and others",
+      "levelId": 7,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "Status code",
+      "meaning": "the 3-digit result: 200, 404, 500…",
+      "levelId": 7,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "Header",
+      "meaning": "extra info lines, like Host or Cookie",
+      "levelId": 7,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "Cookie",
+      "meaning": "a small note the browser sends back each time",
+      "levelId": 7,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "TTFB",
+      "meaning": "time to first byte of the response",
+      "levelId": 7,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "DOM",
+      "meaning": "Document Object Model: the page as a tree",
+      "levelId": 8,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "CSSOM",
+      "meaning": "the style rules as a tree",
+      "levelId": 8,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "Render tree",
+      "meaning": "DOM + styles, visible parts only",
+      "levelId": 8,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "Layout",
+      "meaning": "working out every box’s size and place",
+      "levelId": 8,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "Paint",
+      "meaning": "filling in the pixels",
+      "levelId": 8,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "Render-blocking",
+      "meaning": "a file the browser must wait for before drawing",
+      "levelId": 8,
+      "part": 1,
+      "categoryId": "arrive"
+    },
+    {
+      "term": "ARPANET",
+      "meaning": "the first big packet-switched network (1969)",
+      "levelId": 9,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "Circuit switching",
+      "meaning": "reserving a whole line for one conversation",
+      "levelId": 9,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "IMP",
+      "meaning": "Interface Message Processor, the first router",
+      "levelId": 9,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "Node",
+      "meaning": "one connected site or machine",
+      "levelId": 9,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "TCP/IP",
+      "meaning": "the shared language of the internet",
+      "levelId": 10,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "Gateway",
+      "meaning": "the old name for a router between networks",
+      "levelId": 10,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "Internetworking",
+      "meaning": "joining networks into one",
+      "levelId": 10,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "Flag day",
+      "meaning": "1 Jan 1983, when ARPANET switched to TCP/IP",
+      "levelId": 10,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "End-to-end principle",
+      "meaning": "keep the network simple, put smarts at the ends",
+      "levelId": 10,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "HOSTS.TXT",
+      "meaning": "the old single list of every name and number",
+      "levelId": 11,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "Domain",
+      "meaning": "a name in the DNS tree, like ucla.edu",
+      "levelId": 11,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "Delegation",
+      "meaning": "handing part of the tree to someone else",
+      "levelId": 11,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "Hierarchy",
+      "meaning": "a tree with levels: root → .com → example.com",
+      "levelId": 11,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "DNSSEC",
+      "meaning": "digital signatures on DNS answers",
+      "levelId": 11,
+      "part": 2,
+      "categoryId": "birth"
+    },
+    {
+      "term": "World Wide Web",
+      "meaning": "pages linked to each other across the internet",
+      "levelId": 12,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "HTML",
+      "meaning": "the language pages are written in",
+      "levelId": 12,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "HTTP",
+      "meaning": "the rules for asking for a page",
+      "levelId": 12,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "Hyperlink",
+      "meaning": "a clickable jump to another page",
+      "levelId": 12,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "Browser",
+      "meaning": "the program that fetches and shows pages",
+      "levelId": 12,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "SSL",
+      "meaning": "Netscape’s original encryption layer (1995)",
+      "levelId": 13,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "TLS",
+      "meaning": "SSL’s successor; 1.3 is the current version",
+      "levelId": 13,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "Let’s Encrypt",
+      "meaning": "a free, automatic Certificate Authority",
+      "levelId": 13,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "Mixed content",
+      "meaning": "HTTP files inside an HTTPS page",
+      "levelId": 13,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "“Not secure”",
+      "meaning": "Chrome’s label for plain-HTTP pages since 2018",
+      "levelId": 13,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "CDN",
+      "meaning": "Content Delivery Network: copies of files near users",
+      "levelId": 14,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "Edge server",
+      "meaning": "a CDN server close to users",
+      "levelId": 14,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "Origin",
+      "meaning": "your own server, the true source",
+      "levelId": 14,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "Flash crowd",
+      "meaning": "a sudden rush of visitors",
+      "levelId": 14,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "Cache hit ratio",
+      "meaning": "share of requests answered by the edge",
+      "levelId": 14,
+      "part": 2,
+      "categoryId": "the-web"
+    },
+    {
+      "term": "IPv4",
+      "meaning": "32-bit addresses, about 4.3 billion",
+      "levelId": 15,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "IPv6",
+      "meaning": "128-bit addresses, practically unlimited",
+      "levelId": 15,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "NAT",
+      "meaning": "many private devices sharing one public address",
+      "levelId": 15,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "Private address",
+      "meaning": "an inside-only address like 192.168.x.x",
+      "levelId": 15,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "CGNAT",
+      "meaning": "NAT done by the ISP for many customers",
+      "levelId": 15,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "Dual stack",
+      "meaning": "running IPv4 and IPv6 side by side",
+      "levelId": 15,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "Cell tower",
+      "meaning": "a base station that talks to phones by radio",
+      "levelId": 16,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "3G / 4G / 5G",
+      "meaning": "generations of mobile networks",
+      "levelId": 16,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "LTE",
+      "meaning": "the technology behind 4G",
+      "levelId": 16,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "Handover",
+      "meaning": "moving a connection from one tower to the next",
+      "levelId": 16,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "Mobile operator",
+      "meaning": "the company that runs the towers and core",
+      "levelId": 16,
+      "part": 2,
+      "categoryId": "everyone-everywhere"
+    },
+    {
+      "term": "HTTP/1.1",
+      "meaning": "one request at a time per connection",
+      "levelId": 17,
+      "part": 2,
+      "categoryId": "faster"
+    },
+    {
+      "term": "Multiplexing",
+      "meaning": "many conversations mixed on one line",
+      "levelId": 17,
+      "part": 2,
+      "categoryId": "faster"
+    },
+    {
+      "term": "Stream",
+      "meaning": "one request/response inside the connection",
+      "levelId": 17,
+      "part": 2,
+      "categoryId": "faster"
+    },
+    {
+      "term": "SPDY",
+      "meaning": "Google’s experiment that became HTTP/2",
+      "levelId": 17,
+      "part": 2,
+      "categoryId": "faster"
+    },
+    {
+      "term": "Head-of-line blocking",
+      "meaning": "one lost piece holds up everything behind it",
+      "levelId": 17,
+      "part": 2,
+      "categoryId": "faster"
+    },
+    {
+      "term": "QUIC",
+      "meaning": "a fast, encrypted transport built on UDP",
+      "levelId": 18,
+      "part": 2,
+      "categoryId": "faster"
+    },
+    {
+      "term": "HTTP/3",
+      "meaning": "HTTP running over QUIC",
+      "levelId": 18,
+      "part": 2,
+      "categoryId": "faster"
+    },
+    {
+      "term": "0-RTT",
+      "meaning": "sending data in the very first message to a known server",
+      "levelId": 18,
+      "part": 2,
+      "categoryId": "faster"
+    },
+    {
+      "term": "Connection ID",
+      "meaning": "a label that keeps a connection alive when your IP changes",
+      "levelId": 18,
+      "part": 2,
+      "categoryId": "faster"
+    }
+  ]
+}

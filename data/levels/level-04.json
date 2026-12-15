@@ -1,0 +1,182 @@
+{
+  "id": 4,
+  "slug": "under-the-ocean",
+  "part": 1,
+  "categoryId": "travel",
+  "title": "Under the **ocean**",
+  "subtitle": "Light in glass, across the sea floor",
+  "category": {
+    "id": "travel",
+    "name": "Travel",
+    "part": 1
+  },
+  "cost": "**Dhaka → Singapore and back:** roughly 40–60 ms (light needs time)",
+  "simulation": {
+    "startTraffic": 1200,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "users",
+        "x": 50,
+        "y": 200,
+        "label": "Dhaka",
+        "sublabel": "you"
+      },
+      {
+        "id": "isp",
+        "kind": "isp",
+        "x": 165,
+        "y": 200,
+        "label": "Your ISP",
+        "capacity": 4000
+      },
+      {
+        "id": "c4",
+        "kind": "cable",
+        "x": 315,
+        "y": 105,
+        "label": "Cox’s Bazar",
+        "sublabel": "SEA-ME-WE 4",
+        "capacity": 800
+      },
+      {
+        "id": "c5",
+        "kind": "cable",
+        "x": 315,
+        "y": 295,
+        "label": "Kuakata",
+        "sublabel": "SEA-ME-WE 5",
+        "capacity": 1700
+      },
+      {
+        "id": "sg",
+        "kind": "router",
+        "x": 460,
+        "y": 200,
+        "label": "Singapore",
+        "sublabel": "a big hub",
+        "capacity": 10000
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 580,
+        "y": 200,
+        "label": "Server",
+        "sublabel": "Asia or Europe"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "isp",
+          "c4",
+          "sg",
+          "s"
+        ],
+        "weight": 0.32
+      },
+      {
+        "path": [
+          "u",
+          "isp",
+          "c5",
+          "sg",
+          "s"
+        ],
+        "weight": 0.68
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "Almost all data between continents travels through **undersea fibre-optic cables**, not satellites. A cable is about as thick as a garden hose; inside, hair-thin glass fibres carry pulses of light. **Repeaters** on the sea floor boost the light along the way. TeleGeography counted **570 cable systems** in service in early 2025.",
+      "Bangladesh is a real example: **SEA-ME-WE 4** comes ashore at **Cox’s Bazar** and **SEA-ME-WE 5** at **Kuakata**. Land cables through India add more routes. Light in glass travels about 200,000 km per second, so distance *is* delay."
+    ],
+    "comparison": "**Like a highway under the sea:** very wide (huge bandwidth), but the trip still takes time, and if the highway is cut, traffic must take a detour.",
+    "whatBreaksNext": "After a long trip through many routers, some packets are lost or arrive out of order. IP doesn’t care. But your browser needs **every** byte, in the right order.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "Two cables means a backup. If one breaks, traffic moves to the other: slower, but still working."
+    },
+    "realLifeExamples": [
+      "When one of Bangladesh’s undersea cables is being repaired, foreign sites get slow for everyone. But popular YouTube and Facebook videos often still play well, because big companies keep cache servers inside local ISPs, so those videos don’t need to cross the ocean at all.",
+      "Calling a friend in London on WhatsApp: there’s a tiny delay before they hear you. Your voice travelled thousands of km under the sea and back, and even light needs time.",
+      "When a cable breaks, news sites in Bangladesh still open fast, but foreign sites and games become slow. Traffic to other countries is squeezed onto the remaining cables."
+    ],
+    "systemDesign": [
+      "Distance is delay you **can’t code away**: Dhaka ↔ USA is roughly 250 ms per round trip, however fast your server is.",
+      "So: pick a **server region near your users**, and use a **CDN** for files.",
+      "**Multi-region** designs exist because a whole region, or a cable, can fail."
+    ],
+    "watchOut": "Cables break: ship anchors, fishing and earthquakes. When SEA-ME-WE 5 was damaged, Bangladesh lost about two-thirds of its undersea capacity and traffic was squeezed onto SEA-ME-WE 4; users felt it as slow internet. Repairs need a special ship and can take days or weeks.",
+    "resources": [
+      {
+        "name": "Fibre",
+        "detail": "Light through glass, many terabits per second"
+      },
+      {
+        "name": "Repeaters",
+        "detail": "Boost the light every few tens of km"
+      },
+      {
+        "name": "Landing station",
+        "detail": "Where the cable comes ashore"
+      }
+    ],
+    "words": [
+      {
+        "term": "Submarine cable",
+        "meaning": "a fibre cable laid on the sea floor"
+      },
+      {
+        "term": "Fibre optic",
+        "meaning": "glass that carries data as light"
+      },
+      {
+        "term": "Landing station",
+        "meaning": "the building where a sea cable meets land"
+      },
+      {
+        "term": "Bandwidth",
+        "meaning": "how much data per second a link can carry"
+      },
+      {
+        "term": "Latency",
+        "meaning": "how long one trip takes"
+      },
+      {
+        "term": "Tbps",
+        "meaning": "terabits per second: a trillion bits each second"
+      }
+    ],
+    "videos": [
+      {
+        "title": "How the internet crosses oceans",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=how%20undersea%20internet%20cables%20work%20explained"
+      },
+      {
+        "title": "The Internet: Wires, Cables & Wifi",
+        "channel": "Code.org",
+        "url": "https://www.youtube.com/results?search_query=code.org%20the%20internet%20wires%20cables%20and%20wifi"
+      }
+    ],
+    "reading": [
+      {
+        "title": "How many submarine cables are there, anyway?",
+        "source": "TeleGeography blog",
+        "url": "https://blog.telegeography.com/how-many-submarine-cables-are-there-anyway"
+      },
+      {
+        "title": "Submarine cable breakdown disrupts Bangladesh internet",
+        "source": "The Daily Star · real Bangladesh story",
+        "url": "https://www.thedailystar.net/business/news/submarine-cable-breakdown-disrupts-bangladesh-internet-3591151"
+      }
+    ]
+  }
+}

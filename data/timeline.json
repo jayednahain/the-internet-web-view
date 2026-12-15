@@ -1,0 +1,109 @@
+{
+  "events": [
+    {
+      "year": 1969,
+      "text": "First ARPANET message, “LO”, UCLA → SRI (29 Oct)",
+      "levelId": 9
+    },
+    {
+      "year": 1974,
+      "text": "Cerf and Kahn publish the design that became TCP/IP",
+      "levelId": 10
+    },
+    {
+      "year": 1983,
+      "text": "ARPANET switches to TCP/IP on flag day (1 Jan)",
+      "levelId": 10
+    },
+    {
+      "year": 1983,
+      "text": "DNS designed by Paul Mockapetris (RFC 882/883, Nov)",
+      "levelId": 11
+    },
+    {
+      "year": 1989,
+      "text": "Tim Berners-Lee proposes the Web at CERN (March)",
+      "levelId": 12
+    },
+    {
+      "year": 1991,
+      "text": "The first website, info.cern.ch, opens to the public",
+      "levelId": 12
+    },
+    {
+      "year": 1993,
+      "text": "CERN makes the Web free for everyone (30 April); Mosaic browser",
+      "levelId": 12
+    },
+    {
+      "year": 1994,
+      "text": "NAT described (RFC 1631)",
+      "levelId": 15
+    },
+    {
+      "year": 1995,
+      "text": "Netscape ships SSL 2.0; first IPv6 specification",
+      "levelId": 13
+    },
+    {
+      "year": 1998,
+      "text": "Akamai founded: the first big CDN",
+      "levelId": 14
+    },
+    {
+      "year": 1999,
+      "text": "SSL renamed TLS (TLS 1.0)",
+      "levelId": 13
+    },
+    {
+      "year": 2001,
+      "text": "3G mobile data launches in Japan",
+      "levelId": 16
+    },
+    {
+      "year": 2007,
+      "text": "iPhone brings the full Web to phones",
+      "levelId": 16
+    },
+    {
+      "year": 2009,
+      "text": "Google’s SPDY experiment; first 4G LTE network (Dec)",
+      "levelId": 17
+    },
+    {
+      "year": 2011,
+      "text": "The central IPv4 pool runs out (3 Feb)",
+      "levelId": 15
+    },
+    {
+      "year": 2015,
+      "text": "HTTP/2 published (May); Let’s Encrypt begins",
+      "levelId": 17
+    },
+    {
+      "year": 2018,
+      "text": "TLS 1.3; Chrome marks all HTTP pages “Not secure”",
+      "levelId": 13
+    },
+    {
+      "year": 2019,
+      "text": "First 5G networks",
+      "levelId": 16
+    },
+    {
+      "year": 2021,
+      "text": "QUIC standardised (RFC 9000, May)",
+      "levelId": 18
+    },
+    {
+      "year": 2022,
+      "text": "HTTP/3 standardised (RFC 9114, June)",
+      "levelId": 18
+    },
+    {
+      "year": 2026,
+      "text": "IPv6 passes 50% of Google’s traffic (March)",
+      "levelId": 15
+    }
+  ]
+}

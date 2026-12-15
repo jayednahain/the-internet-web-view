@@ -1,0 +1,190 @@
+{
+  "id": 15,
+  "slug": "1994-today-nat-and-ipv6",
+  "part": 2,
+  "categoryId": "everyone-everywhere",
+  "title": "1994–today: **NAT** and **IPv6**",
+  "year": 2011,
+  "yearLabel": "1994–2026",
+  "event": "NAT and IPv6",
+  "subtitle": "Problem: not enough addresses",
+  "category": {
+    "id": "everyone-everywhere",
+    "name": "Everyone, everywhere",
+    "part": 2
+  },
+  "cost": "**NAT:** almost no delay · but blocks direct device-to-device links",
+  "simulation": {
+    "startTraffic": 200,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "p",
+        "kind": "phone",
+        "x": 60,
+        "y": 90,
+        "label": "Phone",
+        "sublabel": "192.168.0.2"
+      },
+      {
+        "id": "l",
+        "kind": "laptop",
+        "x": 60,
+        "y": 200,
+        "label": "Laptop",
+        "sublabel": "192.168.0.3"
+      },
+      {
+        "id": "t",
+        "kind": "laptop",
+        "x": 60,
+        "y": 310,
+        "label": "TV",
+        "sublabel": "192.168.0.4"
+      },
+      {
+        "id": "nat",
+        "kind": "nat",
+        "x": 235,
+        "y": 200,
+        "label": "Home router (NAT)",
+        "sublabel": "1 public address",
+        "capacity": 600
+      },
+      {
+        "id": "isp",
+        "kind": "isp",
+        "x": 410,
+        "y": 200,
+        "label": "ISP",
+        "sublabel": "may share it again (CGNAT)",
+        "capacity": 3000
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 575,
+        "y": 200,
+        "label": "Server"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "p",
+          "nat",
+          "isp",
+          "s"
+        ],
+        "weight": 0.34
+      },
+      {
+        "path": [
+          "l",
+          "nat",
+          "isp",
+          "s"
+        ],
+        "weight": 0.33
+      },
+      {
+        "path": [
+          "t",
+          "nat",
+          "isp",
+          "s"
+        ],
+        "weight": 0.33
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "**The problem:** an IPv4 address is 32 bits, so there are only about **4.3 billion**, fewer than the world’s people, let alone their phones, laptops and TVs. The central pool ran out on **3 February 2011**, and our region’s registry, APNIC, ran out on 15 April 2011.",
+      "**Fix 1, NAT (1994):** your home router gets one public address and gives every device a private one (like 192.168.0.3), rewriting each packet as it passes. Mobile operators even share one address between many customers (**CGNAT**). **Fix 2, IPv6** (first specified in 1995): 128-bit addresses, about 340 undecillion (3.4 × 10³⁸). Google measured IPv6 passing **50%** of its traffic for the first time in March 2026."
+    ],
+    "comparison": "**NAT is like an office with one phone number** and extensions inside. **IPv6 gives every desk its own direct number,** forever.",
+    "whatBreaksNext": "Then smartphones arrived: billions of new devices, moving around, on slow and patchy radio links.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "NAT bought decades of time; IPv6 is the long-term fix. Most big sites and mobile networks now speak both (“**dual stack**”)."
+    },
+    "realLifeExamples": [
+      "In your home, the phone, laptop and TV all share one Wi-Fi, but the outside world sees one address, like a building with one gate number and flat numbers inside. Mobile operators often put thousands of customers behind one shared address too.",
+      "Mobile operators often give many customers the same public IP. If one person on that IP spams a website and gets banned, others sharing the IP can get blocked too.",
+      "You can’t easily host a game server from home for friends, because your router’s NAT hides your devices. That’s why “port forwarding” exists."
+    ],
+    "systemDesign": [
+      "Many real users can share **one IP** (CGNAT), so don’t rate-limit or ban purely by IP address.",
+      "Turn on **IPv6** at your load balancer or CDN; many mobile users already have it.",
+      "Peer-to-peer features (calls, games) need **relay servers** (TURN) because of NAT."
+    ],
+    "watchOut": "NAT breaks direct connections between devices (video calls, games, file sharing), so apps need relay servers and tricks like STUN/TURN. And a private address is not security on its own: a **firewall** is.",
+    "resources": [
+      {
+        "name": "NAT table",
+        "detail": "Router memory: which inside device owns which connection"
+      },
+      {
+        "name": "Public IPv4",
+        "detail": "Scarce, now bought and sold"
+      },
+      {
+        "name": "IPv6",
+        "detail": "Plenty for every device"
+      }
+    ],
+    "words": [
+      {
+        "term": "IPv4",
+        "meaning": "32-bit addresses, about 4.3 billion"
+      },
+      {
+        "term": "IPv6",
+        "meaning": "128-bit addresses, practically unlimited"
+      },
+      {
+        "term": "NAT",
+        "meaning": "many private devices sharing one public address"
+      },
+      {
+        "term": "Private address",
+        "meaning": "an inside-only address like 192.168.x.x"
+      },
+      {
+        "term": "CGNAT",
+        "meaning": "NAT done by the ISP for many customers"
+      },
+      {
+        "term": "Dual stack",
+        "meaning": "running IPv4 and IPv6 side by side"
+      }
+    ],
+    "videos": [
+      {
+        "title": "NAT explained",
+        "channel": "PowerCert",
+        "url": "https://www.youtube.com/results?search_query=PowerCert%20NAT%20network%20address%20translation%20explained"
+      },
+      {
+        "title": "IPv4 vs IPv6",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=IPv4%20vs%20IPv6%20explained"
+      }
+    ],
+    "reading": [
+      {
+        "title": "IPv4 free pool depleted (2011)",
+        "source": "NRO · the official announcement",
+        "url": "https://www.nro.net/ipv4-free-pool-depleted"
+      },
+      {
+        "title": "Google hits 50% IPv6",
+        "source": "APNIC blog · 2026",
+        "url": "https://blog.apnic.net/2026/04/28/google-hits-50-ipv6"
+      }
+    ]
+  }
+}

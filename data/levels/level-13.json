@@ -1,0 +1,167 @@
+{
+  "id": 13,
+  "slug": "1995-2018-https-everywhere",
+  "part": 2,
+  "categoryId": "the-web",
+  "title": "1995–2018: **HTTPS** everywhere",
+  "year": 1995,
+  "yearLabel": "1995–2018",
+  "event": "HTTPS",
+  "subtitle": "Problem: anyone on the path can read it",
+  "category": {
+    "id": "the-web",
+    "name": "The Web",
+    "part": 2
+  },
+  "cost": "**TLS 1.2:** +2 round trips · **TLS 1.3 (2018):** +1",
+  "simulation": {
+    "startTraffic": 100,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 60,
+        "y": 200,
+        "label": "Shopper"
+      },
+      {
+        "id": "w",
+        "kind": "router",
+        "x": 235,
+        "y": 200,
+        "label": "Public Wi-Fi",
+        "capacity": 3000
+      },
+      {
+        "id": "spy",
+        "kind": "spy",
+        "x": 235,
+        "y": 335,
+        "label": "Eavesdropper",
+        "sublabel": "sees only scrambled bytes"
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 450,
+        "y": 200,
+        "label": "Online shop",
+        "capacity": 300
+      },
+      {
+        "id": "ca",
+        "kind": "ca",
+        "x": 580,
+        "y": 90,
+        "label": "Let’s Encrypt",
+        "sublabel": "free certificates"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "w",
+          "s"
+        ],
+        "weight": 1,
+        "roundTrips": 2
+      }
+    ],
+    "extraEdges": [
+      [
+        "w",
+        "spy"
+      ],
+      [
+        "s",
+        "ca"
+      ]
+    ]
+  },
+  "content": {
+    "story": [
+      "**The problem:** plain HTTP is like a postcard: every router and Wi-Fi network on the way can read it. Online shopping needed privacy.",
+      "**The invention:** **Netscape** created **SSL**; SSL 2.0 shipped in **1995**. It was improved and renamed **TLS** (1.0 in 1999). For years most sites used it only on login and payment pages, because certificates cost money and were fiddly. Then came **Let’s Encrypt** (free, automatic certificates, from 2015), **Chrome marking all HTTP pages “Not secure”** (2018) and **TLS 1.3** (2018: faster, and old weak options removed). Today well over 90% of pages loaded in Chrome use HTTPS."
+    ],
+    "comparison": "**From postcards to sealed envelopes,** and then the envelopes became free, so everyone started using them.",
+    "whatBreaksNext": "Pages got bigger and audiences went global. A site hosted in the USA felt slow in Dhaka, because every file had to cross oceans, often several round trips each.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "Free, automatic certificates turned HTTPS from “only for banks” into the default for every site, even a personal blog."
+    },
+    "realLifeExamples": [
+      "Before HTTPS was normal, shopping on free airport Wi-Fi was like shouting your card number across the room. Today even a small personal blog uses HTTPS, for free, because Let’s Encrypt gives certificates automatically.",
+      "Old websites showed “Not secure” in the address bar, and shoppers stopped trusting them. Many small sites switched to HTTPS just to remove that warning.",
+      "Online banking and bKash web pages always use HTTPS. Without it, anyone on the same Wi-Fi could read your account details."
+    ],
+    "systemDesign": [
+      "Security **by default**: HTTPS everywhere, no exceptions.",
+      "**Automate** certificates; manual renewal means a future outage.",
+      "Never load anything over plain `http://` inside an HTTPS page."
+    ],
+    "watchOut": "**Mixed content:** an HTTPS page that loads a script over plain HTTP is unsafe again, so browsers block it. And old versions (SSL 3.0, TLS 1.0, 1.1) had real attacks; servers should allow only TLS 1.2 and 1.3.",
+    "resources": [
+      {
+        "name": "Certificate",
+        "detail": "Free, renewed automatically"
+      },
+      {
+        "name": "CPU",
+        "detail": "Encryption is cheap on modern chips"
+      },
+      {
+        "name": "Round trips",
+        "detail": "1 with TLS 1.3"
+      }
+    ],
+    "words": [
+      {
+        "term": "SSL",
+        "meaning": "Netscape’s original encryption layer (1995)"
+      },
+      {
+        "term": "TLS",
+        "meaning": "SSL’s successor; 1.3 is the current version"
+      },
+      {
+        "term": "Let’s Encrypt",
+        "meaning": "a free, automatic Certificate Authority"
+      },
+      {
+        "term": "Mixed content",
+        "meaning": "HTTP files inside an HTTPS page"
+      },
+      {
+        "term": "“Not secure”",
+        "meaning": "Chrome’s label for plain-HTTP pages since 2018"
+      }
+    ],
+    "videos": [
+      {
+        "title": "SSL, TLS, HTTPS explained",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20SSL%20TLS%20HTTPS%20explained"
+      },
+      {
+        "title": "How Let’s Encrypt works",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=how%20Let's%20Encrypt%20works%20ACME%20explained"
+      }
+    ],
+    "reading": [
+      {
+        "title": "How Let’s Encrypt works",
+        "source": "Let’s Encrypt · free certificates explained",
+        "url": "https://letsencrypt.org/how-it-works/"
+      },
+      {
+        "title": "Say “yes” to HTTPS: Chrome secures the web",
+        "source": "Google blog · why Chrome started warning",
+        "url": "https://www.blog.google/topics/safety-security/say-yes-https-chrome-secures-web-one-site-time/"
+      }
+    ]
+  }
+}

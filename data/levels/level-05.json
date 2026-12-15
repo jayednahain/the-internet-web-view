@@ -1,0 +1,145 @@
+{
+  "id": 5,
+  "slug": "tcp-nothing-lost-all-in-order",
+  "part": 1,
+  "categoryId": "talk-safely",
+  "title": "TCP: **nothing lost**, all in order",
+  "subtitle": "A reliable stream on top of unreliable packets",
+  "category": {
+    "id": "talk-safely",
+    "name": "Talk safely",
+    "part": 1
+  },
+  "cost": "**Cost:** +1 round trip before any data (≈ +50 ms to Singapore)",
+  "simulation": {
+    "startTraffic": 300,
+    "unit": "requests / s",
+    "resendDropped": true,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 75,
+        "y": 200,
+        "label": "Your browser"
+      },
+      {
+        "id": "r",
+        "kind": "router",
+        "x": 320,
+        "y": 200,
+        "label": "Busy router",
+        "sublabel": "drops some packets",
+        "capacity": 900,
+        "dropsWhenFull": true
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 565,
+        "y": 200,
+        "label": "Server",
+        "sublabel": "port 443"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "r",
+          "s"
+        ],
+        "weight": 1,
+        "roundTrips": 2
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "IP throws packets and hopes. **TCP** (Transmission Control Protocol) sits on top and makes it reliable. First, a **handshake**: “hello?” (SYN), “hello, I hear you” (SYN-ACK), “great” (ACK). Watch the hollow dot: one full round trip before any real data.",
+      "Then TCP **numbers** every byte, so the receiver can put them in order. The receiver sends back **ACKs** (“got up to here”). If no ACK comes in time, the sender **sends that piece again**. TCP also slows down when the network is crowded (congestion control)."
+    ],
+    "comparison": "**Like a phone call** that starts with “Hello? Can you hear me?”, then a tracked parcel service: every box has a number, and missing boxes are sent again.",
+    "whatBreaksNext": "TCP makes sure data arrives. But anyone on the path (the café Wi-Fi, a router) can still **read** it, or even change it. Your password would travel as plain text.",
+    "gain": {
+      "title": "Try this",
+      "text": "Push the slider past about 900: the router drops packets (red), and moments later TCP sends them again (new gold dots). The browser still gets every byte, just later."
+    },
+    "realLifeExamples": [
+      "You order 5 items online and they come in boxes marked 1/5 … 5/5. Box 3 is missing, so you call the shop and they send box 3 again. Before ordering, you and the shop confirmed your address: that confirmation is the handshake.",
+      "Downloading a PDF from a bank site: if even one packet is missing, the file would be broken. TCP quietly resends the missing piece, so the PDF always opens correctly.",
+      "Online games often feel laggy on poor Wi-Fi. Many games use UDP because a late position update is useless; it’s better to skip it and use the next one."
+    ],
+    "systemDesign": [
+      "A new connection costs a round trip, so **reuse connections**: keep-alive for HTTP, **connection pools** for databases.",
+      "Retries happen, so APIs should be **idempotent**: repeating a request (e.g. “pay order 42”) must not charge twice.",
+      "**TCP** for things that must be correct (payments, chat messages); **UDP** for live things (video calls, games)."
+    ],
+    "watchOut": "If one packet is lost, everything after it waits until it is resent. This is **head-of-line blocking**; remember it, because HTTP/3 was invented to fix it (level 18). **UDP** is the other choice: no handshake, no resending. Video calls, games and DNS use it.",
+    "resources": [
+      {
+        "name": "Handshake",
+        "detail": "1 round trip before data"
+      },
+      {
+        "name": "Buffers",
+        "detail": "Memory on both sides to reorder bytes"
+      },
+      {
+        "name": "ACKs",
+        "detail": "Small packets flowing back"
+      }
+    ],
+    "words": [
+      {
+        "term": "TCP",
+        "meaning": "turns lost, jumbled packets into a perfect stream"
+      },
+      {
+        "term": "Handshake",
+        "meaning": "SYN, SYN-ACK, ACK: agree to talk first"
+      },
+      {
+        "term": "ACK",
+        "meaning": "“I got it” message"
+      },
+      {
+        "term": "Retransmission",
+        "meaning": "sending a lost packet again"
+      },
+      {
+        "term": "UDP",
+        "meaning": "the simple, no-guarantee alternative to TCP"
+      },
+      {
+        "term": "Port",
+        "meaning": "a number that picks the program, e.g. 443 for HTTPS"
+      }
+    ],
+    "videos": [
+      {
+        "title": "TCP vs UDP crash course",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20TCP%20vs%20UDP%20crash%20course"
+      },
+      {
+        "title": "TCP 3-way handshake explained",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=TCP%203%20way%20handshake%20explained"
+      }
+    ],
+    "reading": [
+      {
+        "title": "What is TCP/IP?",
+        "source": "Cloudflare Learning Center · easy article",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/"
+      },
+      {
+        "title": "Building blocks of TCP",
+        "source": "High Performance Browser Networking · free book chapter",
+        "url": "https://hpbn.co/building-blocks-of-tcp/"
+      }
+    ]
+  }
+}

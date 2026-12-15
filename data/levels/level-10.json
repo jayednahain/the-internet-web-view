@@ -1,0 +1,177 @@
+{
+  "id": 10,
+  "slug": "1974-1983-tcp-ip-joins-the-networks",
+  "part": 2,
+  "categoryId": "birth",
+  "title": "1974–1983: **TCP/IP** joins the networks",
+  "year": 1974,
+  "yearLabel": "1974–1983",
+  "event": "TCP/IP",
+  "subtitle": "Problem: many networks that can’t talk",
+  "category": {
+    "id": "birth",
+    "name": "Birth",
+    "part": 2
+  },
+  "cost": "**Gain:** not speed. Any network can now join",
+  "simulation": {
+    "startTraffic": 200,
+    "unit": "messages / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "imp",
+        "x": 50,
+        "y": 200,
+        "label": "Host A"
+      },
+      {
+        "id": "arpa",
+        "kind": "isp",
+        "x": 175,
+        "y": 110,
+        "label": "ARPANET",
+        "capacity": 800
+      },
+      {
+        "id": "radio",
+        "kind": "tower",
+        "x": 175,
+        "y": 300,
+        "label": "Packet radio",
+        "sublabel": "slow radio links",
+        "capacity": 300
+      },
+      {
+        "id": "gw",
+        "kind": "router",
+        "x": 330,
+        "y": 200,
+        "label": "Gateway",
+        "sublabel": "speaks TCP/IP",
+        "capacity": 1500
+      },
+      {
+        "id": "sat",
+        "kind": "sat",
+        "x": 470,
+        "y": 95,
+        "label": "Satellite net",
+        "capacity": 400
+      },
+      {
+        "id": "s",
+        "kind": "imp",
+        "x": 585,
+        "y": 250,
+        "label": "Host B"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "arpa",
+          "gw",
+          "sat",
+          "s"
+        ],
+        "weight": 0.5
+      },
+      {
+        "path": [
+          "u",
+          "radio",
+          "gw",
+          "s"
+        ],
+        "weight": 0.5
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "**The problem:** by the early 1970s there were several packet networks (ARPANET, packet radio, satellite) with different rules. A computer on one could not reach a computer on another.",
+      "**The invention:** in 1974 **Vint Cerf** and **Bob Kahn** published a design for one common language plus **gateways** (routers) between networks. It was later split into **IP** (addresses and delivery) and **TCP** (reliability). On **1 January 1983**, “flag day”, ARPANET switched to TCP/IP. A network of networks needed a name: the **inter-net**."
+    ],
+    "comparison": "**Like a shared shipping container:** trucks, trains and ships are all different, but every one of them knows how to carry the same standard box.",
+    "whatBreaksNext": "Now anyone could join, and the number of computers grew fast. But every computer found others’ addresses using **one shared list file**, and that file was getting out of control.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "The “**narrow waist**”: anything below (Wi-Fi, fibre, 5G) and anything above (web, email, games) works, as long as it speaks IP. That’s why the internet has survived 50 years of new technology."
+    },
+    "realLifeExamples": [
+      "A shipping container moves by truck, train and ship without being unpacked. In the same way, your video keeps streaming over home Wi-Fi, 4G on the road or office fibre, because all of them carry the same thing: IP packets.",
+      "Your phone moves from home Wi-Fi to mobile data, and WhatsApp keeps working. Wi-Fi and 4G are different networks, but both speak IP, so apps don’t care which one you’re on.",
+      "A plug adapter lets a Bangladeshi plug work in a UK socket. A gateway does the same between two different networks: it translates, so both sides connect."
+    ],
+    "systemDesign": [
+      "**Standard interfaces** let parts change independently, just like a stable API between services.",
+      "“Smart ends, simple middle”: keep load balancers and networks simple; put business logic in services.",
+      "Know the **layers** when debugging: is it the network, the connection (TCP/TLS), or the app (HTTP)?"
+    ],
+    "watchOut": "**Simple network, smart ends:** routers only forward; reliability lives in the computers at the two ends (TCP). That kept routers cheap and simple, and it’s exactly why IP alone can lose packets.",
+    "resources": [
+      {
+        "name": "Gateway",
+        "detail": "Translates between different networks"
+      },
+      {
+        "name": "Hosts",
+        "detail": "Run TCP for reliability"
+      },
+      {
+        "name": "Radio / satellite",
+        "detail": "Slow, lossy links that TCP must handle"
+      }
+    ],
+    "words": [
+      {
+        "term": "TCP/IP",
+        "meaning": "the shared language of the internet"
+      },
+      {
+        "term": "Gateway",
+        "meaning": "the old name for a router between networks"
+      },
+      {
+        "term": "Internetworking",
+        "meaning": "joining networks into one"
+      },
+      {
+        "term": "Flag day",
+        "meaning": "1 Jan 1983, when ARPANET switched to TCP/IP"
+      },
+      {
+        "term": "End-to-end principle",
+        "meaning": "keep the network simple, put smarts at the ends"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Vint Cerf on how TCP/IP was invented",
+        "channel": "interview",
+        "url": "https://www.youtube.com/results?search_query=Vint%20Cerf%20how%20TCP%2FIP%20was%20invented"
+      },
+      {
+        "title": "OSI and TCP/IP models explained",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20OSI%20model%20explained"
+      }
+    ],
+    "reading": [
+      {
+        "title": "A brief history of the Internet",
+        "source": "Internet Society · written by the inventors themselves",
+        "url": "https://www.internetsociety.org/internet/history-internet/brief-history-internet/"
+      },
+      {
+        "title": "Internet protocol suite",
+        "source": "Wikipedia · TCP/IP history and layers",
+        "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+      }
+    ]
+  }
+}

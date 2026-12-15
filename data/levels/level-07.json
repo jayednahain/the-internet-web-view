@@ -1,0 +1,221 @@
+{
+  "id": 7,
+  "slug": "the-server-answers",
+  "part": 1,
+  "categoryId": "arrive",
+  "title": "The server **answers**",
+  "subtitle": "Where your system design course begins",
+  "category": {
+    "id": "arrive",
+    "name": "Arrive",
+    "part": 1
+  },
+  "cost": "**Cost:** a few ms (cached) to hundreds of ms (slow database)",
+  "simulation": {
+    "startTraffic": 500,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "users",
+        "x": 50,
+        "y": 200,
+        "label": "Users"
+      },
+      {
+        "id": "lb",
+        "kind": "lb",
+        "x": 190,
+        "y": 200,
+        "label": "Load balancer",
+        "capacity": 5000
+      },
+      {
+        "id": "a1",
+        "kind": "server",
+        "x": 340,
+        "y": 110,
+        "label": "App 1",
+        "capacity": 300
+      },
+      {
+        "id": "a2",
+        "kind": "server",
+        "x": 340,
+        "y": 200,
+        "label": "App 2",
+        "capacity": 300
+      },
+      {
+        "id": "a3",
+        "kind": "server",
+        "x": 340,
+        "y": 290,
+        "label": "App 3",
+        "capacity": 300
+      },
+      {
+        "id": "cache",
+        "kind": "cache",
+        "x": 535,
+        "y": 110,
+        "label": "Cache",
+        "sublabel": "Redis",
+        "capacity": 20000
+      },
+      {
+        "id": "db",
+        "kind": "db",
+        "x": 535,
+        "y": 290,
+        "label": "Database",
+        "capacity": 500
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "lb",
+          "a1",
+          "cache"
+        ],
+        "weight": 0.27
+      },
+      {
+        "path": [
+          "u",
+          "lb",
+          "a2",
+          "cache"
+        ],
+        "weight": 0.27
+      },
+      {
+        "path": [
+          "u",
+          "lb",
+          "a3",
+          "cache"
+        ],
+        "weight": 0.26
+      },
+      {
+        "path": [
+          "u",
+          "lb",
+          "a1",
+          "db"
+        ],
+        "weight": 0.07
+      },
+      {
+        "path": [
+          "u",
+          "lb",
+          "a2",
+          "db"
+        ],
+        "weight": 0.07
+      },
+      {
+        "path": [
+          "u",
+          "lb",
+          "a3",
+          "db"
+        ],
+        "weight": 0.06
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "The request finally arrives: `GET /shop`, plus headers like `Host: example.com` and your cookies. The server runs code: who is this user? It gets data from a fast **cache** or a **database**, builds HTML (or JSON for an app), and sends it back.",
+      "Every answer starts with a **status code**: `200 OK`, `301 Moved`, `404 Not Found`, `500 Server Error`. Big sites put a **load balancer** in front of many copies of the app. Your “System design, level by level” course zooms into exactly this box."
+    ],
+    "comparison": "**Like a restaurant kitchen:** the waiter (load balancer) passes your order to a free cook (app server), who uses ready ingredients (cache) or goes to the storeroom (database).",
+    "whatBreaksNext": "The browser now has HTML: just text and tags. It must turn that into a picture, and the HTML asks for **more** files: CSS, JavaScript, images, fonts.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "Status codes tell you whom to blame: **4xx** = the request was wrong (client side), **5xx** = the server failed."
+    },
+    "realLifeExamples": [
+      "A restaurant on a busy Friday night: a waiter gives each order to whichever cook is free (load balancer), popular dishes are ready-made (cache), and rare dishes need a trip to the storeroom (database, slower). If the storeroom is slow, every unusual order is late, however good the cooks are.",
+      "On a sale day like 11.11, a shopping app gets 10 times the usual visitors. More app servers are added behind the load balancer, and popular product pages come from the cache.",
+      "You open a link to a deleted post and see “Page not found”. That’s a 404: the server is fine, the thing you asked for isn’t there. “Something went wrong, try later” is usually a 5xx."
+    ],
+    "systemDesign": [
+      "This is the heart of system design: **load balancer → stateless app servers → cache → database**. Your other course covers each part.",
+      "Use status codes properly: **4xx** for client mistakes, **5xx** for server failures. Alerts usually watch the 5xx rate.",
+      "Watch **TTFB**: slow database queries hurt users even when the network is perfect."
+    ],
+    "watchOut": "**Time to first byte (TTFB)** is how long from sending the request to the first byte of the answer. A slow database query shows up here: the network can be perfect and the page still slow.",
+    "resources": [
+      {
+        "name": "App servers",
+        "detail": "CPU to run code"
+      },
+      {
+        "name": "Cache",
+        "detail": "RAM for popular answers"
+      },
+      {
+        "name": "Database",
+        "detail": "Disk and RAM for all the data"
+      }
+    ],
+    "words": [
+      {
+        "term": "HTTP request",
+        "meaning": "the question: method + path + headers"
+      },
+      {
+        "term": "Method",
+        "meaning": "GET (read), POST (send), and others"
+      },
+      {
+        "term": "Status code",
+        "meaning": "the 3-digit result: 200, 404, 500…"
+      },
+      {
+        "term": "Header",
+        "meaning": "extra info lines, like Host or Cookie"
+      },
+      {
+        "term": "Cookie",
+        "meaning": "a small note the browser sends back each time"
+      },
+      {
+        "term": "TTFB",
+        "meaning": "time to first byte of the response"
+      }
+    ],
+    "videos": [
+      {
+        "title": "The Internet: HTTP & HTML",
+        "channel": "Code.org",
+        "url": "https://www.youtube.com/results?search_query=code.org%20the%20internet%20http%20and%20html"
+      },
+      {
+        "title": "HTTP status codes explained",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20HTTP%20status%20codes"
+      }
+    ],
+    "reading": [
+      {
+        "title": "An overview of HTTP",
+        "source": "MDN Web Docs · the standard reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "title": "HTTP response status codes",
+        "source": "MDN Web Docs · every code explained",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+/* ==========================================================================
+   layout.css — page regions and the three screen sizes.
+
+   Breakpoints (mobile first):
+     phone    < 600px   one column, big diagram labels, short sublabels hidden
+     tablet   600–1023  one column, diagram centred, cards in 2 columns
+     desktop  ≥ 1024    diagram (sticky) on the left, explanation on the right
+   ========================================================================== */
+
+/* ---- Header ---- */
+.hero { max-width: var(--max-width); margin: 0 auto; padding: 28px var(--gutter) 8px; }
+.hero__title { font-size: clamp(30px, 5vw, 50px); font-weight: 300; }
+.hero__title b { font-weight: 600; }
+.hero__intro { max-width: 70ch; margin-top: 10px; color: var(--muted); }
+.hero__companion { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+/* ---- Main lesson area: stage + panel ---- */
+.lesson {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 12px var(--gutter) 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* ---- Lower sections (learning path, timeline, glossary, try it) ---- */
+.section { max-width: var(--max-width); margin: 0 auto; padding: 10px var(--gutter) 56px; }
+.section__title { margin-bottom: 6px; font-size: clamp(26px, 4vw, 40px); font-weight: 300; }
+.section__intro { max-width: 72ch; margin-bottom: 18px; color: var(--muted); }
+
+/* ---- Loading / error state ---- */
+.status { max-width: var(--max-width); margin: 40px auto; padding: 0 var(--gutter); color: var(--muted); }
+.status--error { color: var(--break-ink); }
+
+/* ---- Tablet ---- */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .stage { max-width: 760px; width: 100%; margin: 0 auto; }
+  .panel .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- Desktop ---- */
+@media (min-width: 1024px) {
+  .lesson { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .stage { position: sticky; top: 12px; }
+}

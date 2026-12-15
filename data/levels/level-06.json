@@ -1,0 +1,169 @@
+{
+  "id": 6,
+  "slug": "tls-lock-the-conversation",
+  "part": 1,
+  "categoryId": "talk-safely",
+  "title": "TLS: lock the **conversation**",
+  "subtitle": "HTTPS = HTTP + TLS",
+  "category": {
+    "id": "talk-safely",
+    "name": "Talk safely",
+    "part": 1
+  },
+  "cost": "**Cost:** +1 round trip with TLS 1.3 (+2 with older TLS 1.2)",
+  "simulation": {
+    "startTraffic": 100,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 75,
+        "y": 200,
+        "label": "Your browser"
+      },
+      {
+        "id": "r",
+        "kind": "router",
+        "x": 320,
+        "y": 200,
+        "label": "Café Wi-Fi",
+        "capacity": 3000
+      },
+      {
+        "id": "spy",
+        "kind": "spy",
+        "x": 320,
+        "y": 335,
+        "label": "Someone listening",
+        "sublabel": "sees only scrambled bytes"
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 565,
+        "y": 200,
+        "label": "example.com",
+        "sublabel": "has a certificate",
+        "capacity": 400
+      },
+      {
+        "id": "ca",
+        "kind": "ca",
+        "x": 565,
+        "y": 70,
+        "label": "Certificate Authority",
+        "sublabel": "vouches for it"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "r",
+          "s"
+        ],
+        "weight": 1,
+        "roundTrips": 3
+      }
+    ],
+    "extraEdges": [
+      [
+        "r",
+        "spy"
+      ],
+      [
+        "s",
+        "ca"
+      ]
+    ]
+  },
+  "content": {
+    "story": [
+      "After the TCP hello comes the **TLS handshake**. The server shows a **certificate**, a digital ID card signed by a trusted **Certificate Authority**, proving it really is example.com. Then both sides agree on a secret key using clever maths (**key exchange**) without ever sending the key itself.",
+      "From then on, everything is **encrypted**. Count the trips: hollow (TCP hello), hollow (TLS hello), then solid (your real request). Three round trips before the first byte of the page."
+    ],
+    "comparison": "**Like a locked box** that only you and the shop can open, after a notary has checked the shop’s ID.",
+    "whatBreaksNext": "The line is open and safe. The request reaches the server. What does the server actually **do** with it, and what happens when a million people ask at once?",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "Three protections at once: **privacy** (nobody can read it), **integrity** (nobody can change it unnoticed) and **identity** (it really is the site you asked for)."
+    },
+    "realLifeExamples": [
+      "You pay online at a café using its free Wi-Fi. Because of HTTPS, someone else on that Wi-Fi can’t see your card number or PIN. But a fake site like “bkash-offer.xyz” can show a lock too: the lock means private, not honest. Always read the domain.",
+      "Logging in to your email on hotel Wi-Fi: thanks to HTTPS, the hotel’s network sees only that you visited the mail site, not your password or your messages.",
+      "A shop forgets to renew its certificate. Next morning, every visitor sees “Your connection is not private” and most of them leave. The site was fine; the certificate had expired."
+    ],
+    "systemDesign": [
+      "**HTTPS everywhere**, always; serious systems encrypt even traffic between their own servers.",
+      "TLS is often **terminated** at the load balancer or CDN: it decrypts there, then passes the request on.",
+      "Certificates expire: **automate renewal**, or one day your site shows a big red warning."
+    ],
+    "watchOut": "The lock icon means the **connection** is private. It does **not** mean the site is honest; scam sites get certificates too. Always check the domain name. And certificates expire: an expired one shows visitors a scary warning page.",
+    "resources": [
+      {
+        "name": "CPU",
+        "detail": "Maths for the key exchange (cheap on modern chips)"
+      },
+      {
+        "name": "Certificate",
+        "detail": "Free from Let’s Encrypt, renewed every 90 days"
+      },
+      {
+        "name": "Time",
+        "detail": "+1 round trip with TLS 1.3"
+      }
+    ],
+    "words": [
+      {
+        "term": "HTTPS",
+        "meaning": "HTTP inside a TLS-encrypted connection"
+      },
+      {
+        "term": "TLS",
+        "meaning": "Transport Layer Security, the lock itself"
+      },
+      {
+        "term": "Certificate",
+        "meaning": "a signed digital ID for a website"
+      },
+      {
+        "term": "Certificate Authority",
+        "meaning": "a trusted organisation that signs certificates"
+      },
+      {
+        "term": "Encryption",
+        "meaning": "scrambling data so only the right key can read it"
+      },
+      {
+        "term": "Key exchange",
+        "meaning": "agreeing on a secret key in public, safely"
+      }
+    ],
+    "videos": [
+      {
+        "title": "The Internet: Encryption & Public Keys",
+        "channel": "Code.org",
+        "url": "https://www.youtube.com/results?search_query=code.org%20the%20internet%20encryption%20and%20public%20keys"
+      },
+      {
+        "title": "SSL, TLS, HTTPS explained",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20SSL%20TLS%20HTTPS%20explained"
+      }
+    ],
+    "reading": [
+      {
+        "title": "How HTTPS works",
+        "source": "A free comic story with pictures",
+        "url": "https://howhttps.works/"
+      },
+      {
+        "title": "What happens in a TLS handshake?",
+        "source": "Cloudflare Learning Center",
+        "url": "https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/"
+      }
+    ]
+  }
+}

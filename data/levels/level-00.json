@@ -1,0 +1,141 @@
+{
+  "id": 0,
+  "slug": "what-happens-when-you-click",
+  "part": 1,
+  "categoryId": "find-it",
+  "title": "What happens when you **click**",
+  "subtitle": "Start here: the whole trip in one picture",
+  "category": {
+    "id": "find-it",
+    "name": "Find it",
+    "part": 1
+  },
+  "cost": "**Whole trip:** usually 0.1–2 seconds",
+  "simulation": {
+    "startTraffic": 20,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 80,
+        "y": 200,
+        "label": "You",
+        "sublabel": "a browser"
+      },
+      {
+        "id": "net",
+        "kind": "isp",
+        "x": 320,
+        "y": 200,
+        "label": "The internet",
+        "sublabel": "many networks",
+        "capacity": 5000
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 565,
+        "y": 200,
+        "label": "Website server",
+        "sublabel": "example.com",
+        "capacity": 150
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "net",
+          "s"
+        ],
+        "weight": 1
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "You click `https://www.example.com/shop`. In under a second your browser: finds the server’s address (**DNS**), cuts the message into **packets**, sends them through **routers** and **undersea cables**, opens a connection (**TCP**), locks it (**TLS**), asks for the page, gets the **response** and **draws** it.",
+      "The link itself has three parts: `https://` is *how* to talk (safely), `www.example.com` is *who* to talk to (the domain name), and `/shop` is *which* page."
+    ],
+    "comparison": "**Like posting a letter:** you write a name, the post office finds the street address, the letter passes through several sorting centres and trucks, and a reply comes back the same way.",
+    "whatBreaksNext": "The browser knows a **name**, “example.com”. But the internet delivers to **numbers** (IP addresses), not names. How does it find the number?",
+    "gain": {
+      "title": "Key idea",
+      "text": "The internet is a **network of networks**. No one owns all of it. Your ISP, other companies’ networks and undersea cables pass your message hand to hand."
+    },
+    "realLifeExamples": [
+      "You open a shopping app on your phone in Dhaka and tap a product. In less than a second your phone does every step of Part 1. If any one step is slow (DNS, a far-away server, a heavy page), the whole app feels slow, and you can’t tell which step it was.",
+      "Sending a bKash payment: the app asks the server, the server checks your balance with the bank’s system, and the “Success” screen comes back. That one tap is a full trip there and back over the internet.",
+      "Watching a YouTube video in a village on weak 4G: the page loads, but the video keeps buffering. The trip works, but a small pipe (low bandwidth) makes big files slow."
+    ],
+    "systemDesign": [
+      "Every user action is a **round trip**: user → network → server → back. Fewer round trips = a faster app.",
+      "**Latency** (how long) and **bandwidth** (how much) are different problems with different fixes.",
+      "Classic interview question: “What happens when you type a URL?” Part 1 is the answer, in order."
+    ],
+    "watchOut": "The **internet** and the **Web** are not the same thing. The internet is the roads. The Web (pages and links) is one kind of traffic on those roads; email, games and video calls use the same roads.",
+    "resources": [
+      {
+        "name": "Your device",
+        "detail": "Browser, Wi-Fi or mobile data"
+      },
+      {
+        "name": "The network",
+        "detail": "Cables, routers, radio"
+      },
+      {
+        "name": "The server",
+        "detail": "CPU and memory to answer"
+      }
+    ],
+    "words": [
+      {
+        "term": "URL",
+        "meaning": "the full address of a page: how + who + which"
+      },
+      {
+        "term": "Domain name",
+        "meaning": "the human name, like example.com"
+      },
+      {
+        "term": "IP address",
+        "meaning": "the number the network really delivers to"
+      },
+      {
+        "term": "Protocol",
+        "meaning": "agreed rules for talking, like HTTP or TCP"
+      },
+      {
+        "term": "Client / server",
+        "meaning": "the one who asks / the one who answers"
+      }
+    ],
+    "videos": [
+      {
+        "title": "What is the Internet?",
+        "channel": "Code.org",
+        "url": "https://www.youtube.com/results?search_query=code.org%20what%20is%20the%20internet"
+      },
+      {
+        "title": "How does the Internet work?",
+        "channel": "Branch Education",
+        "url": "https://www.youtube.com/results?search_query=Branch%20Education%20how%20does%20the%20internet%20work"
+      }
+    ],
+    "reading": [
+      {
+        "title": "What happens when you type google.com and press Enter?",
+        "source": "GitHub · a famous, very detailed step-by-step story",
+        "url": "https://github.com/alex/what-happens-when"
+      },
+      {
+        "title": "How does the Internet work?",
+        "source": "Cloudflare Learning Center · easy article",
+        "url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": 9,
+  "slug": "1969-arpanet",
+  "part": 2,
+  "categoryId": "birth",
+  "title": "1969: **ARPANET**",
+  "year": 1969,
+  "yearLabel": "1969",
+  "event": "ARPANET",
+  "subtitle": "Problem: sharing a few expensive computers",
+  "category": {
+    "id": "birth",
+    "name": "Birth",
+    "part": 2
+  },
+  "cost": "**Speed:** 50 kbit/s lines; a 2 MB page would take over 5 minutes",
+  "simulation": {
+    "startTraffic": 40,
+    "unit": "messages / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "ucla",
+        "kind": "imp",
+        "x": 110,
+        "y": 290,
+        "label": "UCLA",
+        "sublabel": "first node",
+        "capacity": 150
+      },
+      {
+        "id": "sri",
+        "kind": "imp",
+        "x": 300,
+        "y": 110,
+        "label": "SRI",
+        "sublabel": "Stanford Research Inst.",
+        "capacity": 150
+      },
+      {
+        "id": "ucsb",
+        "kind": "imp",
+        "x": 330,
+        "y": 300,
+        "label": "UC Santa Barbara",
+        "capacity": 150
+      },
+      {
+        "id": "utah",
+        "kind": "imp",
+        "x": 540,
+        "y": 160,
+        "label": "Utah",
+        "capacity": 150
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "ucla",
+          "sri"
+        ],
+        "weight": 0.4
+      },
+      {
+        "path": [
+          "ucla",
+          "ucsb"
+        ],
+        "weight": 0.2
+      },
+      {
+        "path": [
+          "ucsb",
+          "sri",
+          "utah"
+        ],
+        "weight": 0.2
+      },
+      {
+        "path": [
+          "ucla",
+          "sri",
+          "utah"
+        ],
+        "weight": 0.2
+      }
+    ],
+    "extraEdges": [
+      [
+        "sri",
+        "ucsb"
+      ]
+    ]
+  },
+  "content": {
+    "story": [
+      "**The problem:** in the 1960s computers filled rooms and were very expensive. Researchers funded by the US agency ARPA wanted to share them. The phone network used **circuit switching**: a call reserves a whole line for its full length, wasted during silences, and broken if one switch fails.",
+      "**The invention:** **packet switching**, proposed separately by Paul Baran (RAND, USA) and Donald Davies (NPL, UK). ARPANET put small computers called **IMPs** (the first routers) at each site. On **29 October 1969** at 10:30 pm, Charley Kline at UCLA tried to log in to SRI. The system crashed after two letters, so the first message was “**LO**”. By December 1969 four sites were connected: UCLA, SRI, UC Santa Barbara and Utah."
+    ],
+    "comparison": "**Circuit switching** is like booking a whole train for one passenger. **Packet switching** is like everyone sharing the same trains, each with a ticket to their own stop.",
+    "whatBreaksNext": "ARPANET worked, and soon other networks appeared: radio networks, satellite networks, each with its own rules. They couldn’t talk to each other.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "No line is reserved: everyone’s packets share the wires, and if one link fails, packets go around it."
+    },
+    "realLifeExamples": [
+      "An old landline call to your aunt in Sylhet reserves a whole line for you, even during silences. A WhatsApp call instead sends small packets over the shared internet, so millions of calls share the same cables, and if one path breaks, packets take another.",
+      "Bangladesh’s post office: letters from many people share the same truck. Nobody books a whole truck for one letter. ARPANET applied that idea to data.",
+      "If one road between two cities floods, buses take another route. ARPANET was designed so packets could also take another path when a line was down."
+    ],
+    "systemDesign": [
+      "**Sharing** (packets on shared links) is cheaper and survives failures better than **reserving**.",
+      "The same idea is everywhere in system design: shared servers, shared queues, many customers on one cluster.",
+      "Design for **partial failure**: one link or server down shouldn’t stop everything."
+    ],
+    "watchOut": "A common myth: “ARPANET was built to survive a nuclear war.” Baran’s packet ideas were about surviving attacks, but ARPANET itself was built mainly so researchers could share computers.",
+    "resources": [
+      {
+        "name": "IMP",
+        "detail": "A small computer that only forwards packets"
+      },
+      {
+        "name": "Lines",
+        "detail": "Leased phone lines at 50 kbit/s"
+      },
+      {
+        "name": "Hosts",
+        "detail": "Big shared computers at each university"
+      }
+    ],
+    "words": [
+      {
+        "term": "ARPANET",
+        "meaning": "the first big packet-switched network (1969)"
+      },
+      {
+        "term": "Circuit switching",
+        "meaning": "reserving a whole line for one conversation"
+      },
+      {
+        "term": "IMP",
+        "meaning": "Interface Message Processor, the first router"
+      },
+      {
+        "term": "Node",
+        "meaning": "one connected site or machine"
+      }
+    ],
+    "videos": [
+      {
+        "title": "The Internet: History of the Internet",
+        "channel": "Code.org",
+        "url": "https://www.youtube.com/results?search_query=code.org%20the%20internet%20history%20of%20the%20internet"
+      },
+      {
+        "title": "The first message on the internet: “LO”",
+        "channel": "Kleinrock",
+        "url": "https://www.youtube.com/results?search_query=Leonard%20Kleinrock%20first%20internet%20message%20LO%201969"
+      }
+    ],
+    "reading": [
+      {
+        "title": "The day the infant Internet uttered its first words",
+        "source": "Leonard Kleinrock, UCLA · the story of “LO”",
+        "url": "https://www.lk.cs.ucla.edu/internet_first_words.html"
+      },
+      {
+        "title": "The first message transmission",
+        "source": "ICANN blog · written by Kleinrock for the 50th anniversary",
+        "url": "https://www.icann.org/en/blogs/details/the-first-message-transmission-29-10-2019-en"
+      }
+    ]
+  }
+}

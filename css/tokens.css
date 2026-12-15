@@ -1,0 +1,46 @@
+/* ==========================================================================
+   tokens.css — design tokens. Change colours, fonts and sizes here only.
+   In React: keep this file as-is and import it once in your root (e.g. main.jsx).
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces & text */
+  --bg: #0c0c0f;
+  --surface: #15161b;
+  --surface-2: #1b1c22;
+  --line: #2a2c35;
+  --ink: #eef0f5;
+  --ink-soft: #c9ccd6;
+  --muted: #9a9eab;
+
+  /* Meaning colours */
+  --gold: #f2c14e;        /* requests + accent */
+  --gold-ink: #16130a;    /* text on gold */
+  --response: #e8ecf5;    /* responses */
+  --ok: #3ccf91;          /* under 70% load */
+  --busy: #ff9f43;        /* 70–99% load */
+  --hot: #ff4d5e;         /* overloaded / dropped */
+
+  /* Callout colours */
+  --break-bg: #2a1418;  --break-line: #5a2129;  --break-ink: #ff8a95;
+  --gain-bg: #0f2a1f;   --gain-line: #1d5a3f;   --gain-ink: #6fe3b0;
+  --warn-bg: #2b2210;   --warn-line: #6a5220;
+  --sd-bg: #121a2b;     --sd-line: #2a3c66;     --sd-ink: #8fb4ff;
+
+  /* Type */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter Tight", var(--font-body);
+
+  /* Shape & spacing */
+  --radius: 12px;
+  --radius-lg: 16px;
+  --max-width: 1240px;
+  --gutter: 20px;
+  --tap: 44px;            /* minimum touch target */
+}
+
+/* Phones */
+@media (max-width: 599px) {
+  :root { --gutter: 12px; }
+}

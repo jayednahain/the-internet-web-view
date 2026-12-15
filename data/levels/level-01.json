@@ -1,0 +1,186 @@
+{
+  "id": 1,
+  "slug": "dns-the-internets-phone-book",
+  "part": 1,
+  "categoryId": "find-it",
+  "title": "DNS, the internet’s **phone book**",
+  "subtitle": "Name → number",
+  "category": {
+    "id": "find-it",
+    "name": "Find it",
+    "part": 1
+  },
+  "cost": "**Cost:** about 20–120 ms the first time · about 0 ms once cached",
+  "simulation": {
+    "startTraffic": 200,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "laptop",
+        "x": 60,
+        "y": 200,
+        "label": "You",
+        "sublabel": "“where is example.com?”"
+      },
+      {
+        "id": "res",
+        "kind": "dns",
+        "x": 215,
+        "y": 200,
+        "label": "Resolver",
+        "sublabel": "your ISP, or 1.1.1.1",
+        "capacity": 800
+      },
+      {
+        "id": "root",
+        "kind": "dns",
+        "x": 450,
+        "y": 75,
+        "label": "Root server",
+        "sublabel": "“ask the .com servers”",
+        "capacity": 5000
+      },
+      {
+        "id": "tld",
+        "kind": "dns",
+        "x": 450,
+        "y": 200,
+        "label": ".com server",
+        "sublabel": "“ask example.com’s server”",
+        "capacity": 5000
+      },
+      {
+        "id": "auth",
+        "kind": "dns",
+        "x": 450,
+        "y": 325,
+        "label": "example.com’s DNS",
+        "sublabel": "“it’s 203.0.113.10”",
+        "capacity": 2000
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "res"
+        ],
+        "weight": 0.8
+      },
+      {
+        "path": [
+          "u",
+          "res",
+          "root"
+        ],
+        "weight": 0.066
+      },
+      {
+        "path": [
+          "u",
+          "res",
+          "tld"
+        ],
+        "weight": 0.067
+      },
+      {
+        "path": [
+          "u",
+          "res",
+          "auth"
+        ],
+        "weight": 0.067
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "Computers find each other by numbers like `142.250.193.78`. People remember names. **DNS** (Domain Name System) turns a name into a number.",
+      "Your device asks a **resolver** (run by your ISP, or a public one like 1.1.1.1 or 8.8.8.8). If the resolver doesn’t already know, it asks in steps: a **root server** (“who runs .com?”), then a **.com server** (“who runs example.com?”), then **example.com’s own name server**, which gives the number. Then everyone **remembers** it for a while. In this picture, 80% of questions are answered straight from the resolver’s memory."
+    ],
+    "comparison": "**Like asking a receptionist** for a phone number. If they don’t know it, they call head office, who tells them which department to call, who finally gives the number. Next time, the receptionist remembers.",
+    "whatBreaksNext": "Now the browser has the number. But a web page can be millions of bytes. Sending it as one giant blob would block the wire for everyone, and if one bit broke you’d resend the whole thing.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "No single computer holds every name. There are 13 named root servers, copied to well over a thousand machines around the world, and each domain owner runs (or rents) its own name server."
+    },
+    "realLifeExamples": [
+      "You save your friend Rahim in your phone contacts. You tap “Rahim” and the phone dials the number; you never memorise it. If Rahim changes his number, friends who still have the old one in their phones call the wrong number for a while. That’s exactly DNS caching and TTL.",
+      "You type “facebook.com”, not a long number. Your phone asks DNS once, remembers the answer, and the next time you open it the lookup is instant.",
+      "A new website launches and its owner says “it works for me but not for my friend”. Often the friend’s phone or ISP is still remembering the old DNS answer; after the TTL runs out, it works for everyone."
+    ],
+    "systemDesign": [
+      "DNS is the first step of every new visit, and it can also **spread users**: give different IPs to users in different countries (geo-routing).",
+      "Set a **low TTL** (e.g. 60 s) before moving servers or for fast failover; a high TTL (hours) when nothing changes.",
+      "DNS is a dependency: if your DNS provider is down, your site is unreachable. Big companies use two providers."
+    ],
+    "watchOut": "Answers are cached for a **TTL** (time to live). When a website moves to a new server, some users keep getting the old number for minutes or hours. Lower the TTL a day **before** moving. And if DNS fails, sites look “down” even when their servers are fine.",
+    "resources": [
+      {
+        "name": "Resolver",
+        "detail": "RAM for a big cache of answers"
+      },
+      {
+        "name": "Name servers",
+        "detail": "Tiny answers, billions per day"
+      },
+      {
+        "name": "Network",
+        "detail": "Usually one small UDP packet each way (port 53)"
+      }
+    ],
+    "words": [
+      {
+        "term": "DNS",
+        "meaning": "Domain Name System: turns names into IP numbers"
+      },
+      {
+        "term": "Resolver",
+        "meaning": "the server that does the asking for you"
+      },
+      {
+        "term": "Root server",
+        "meaning": "the top of the DNS tree"
+      },
+      {
+        "term": "TLD",
+        "meaning": "top-level domain: .com, .org, .bd"
+      },
+      {
+        "term": "Name server",
+        "meaning": "the server that holds the real answer for a domain"
+      },
+      {
+        "term": "TTL",
+        "meaning": "how long an answer may be remembered"
+      }
+    ],
+    "videos": [
+      {
+        "title": "The Internet: IP Addresses & DNS",
+        "channel": "Code.org",
+        "url": "https://www.youtube.com/results?search_query=code.org%20the%20internet%20ip%20addresses%20and%20dns"
+      },
+      {
+        "title": "Everything you need to know about DNS",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20everything%20you%20need%20to%20know%20about%20DNS"
+      }
+    ],
+    "reading": [
+      {
+        "title": "How DNS works",
+        "source": "A free comic story with pictures",
+        "url": "https://howdns.works/"
+      },
+      {
+        "title": "What is DNS?",
+        "source": "Cloudflare Learning Center · easy article",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      }
+    ]
+  }
+}

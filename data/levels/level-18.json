@@ -1,0 +1,150 @@
+{
+  "id": 18,
+  "slug": "2022-http-3-and-quic",
+  "part": 2,
+  "categoryId": "faster",
+  "title": "2022: **HTTP/3** and QUIC",
+  "year": 2022,
+  "yearLabel": "2022",
+  "event": "HTTP/3",
+  "subtitle": "Problem: TCP’s waiting, handshakes and broken connections",
+  "category": {
+    "id": "faster",
+    "name": "Faster",
+    "part": 2
+  },
+  "cost": "**Setup:** 1 round trip (0 for a returning visitor) vs 2 for TCP + TLS 1.3",
+  "simulation": {
+    "startTraffic": 300,
+    "unit": "requests / s",
+    "resendDropped": true,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "phone",
+        "x": 70,
+        "y": 200,
+        "label": "Your phone",
+        "sublabel": "Wi-Fi → 4G, still connected"
+      },
+      {
+        "id": "t",
+        "kind": "tower",
+        "x": 210,
+        "y": 200,
+        "label": "Wi-Fi / 4G",
+        "capacity": 2500
+      },
+      {
+        "id": "r",
+        "kind": "router",
+        "x": 370,
+        "y": 200,
+        "label": "Busy router",
+        "sublabel": "drops some packets",
+        "capacity": 900,
+        "dropsWhenFull": true
+      },
+      {
+        "id": "s",
+        "kind": "server",
+        "x": 565,
+        "y": 200,
+        "label": "Server",
+        "sublabel": "UDP port 443"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "t",
+          "r",
+          "s"
+        ],
+        "weight": 1,
+        "roundTrips": 2
+      }
+    ],
+    "extraEdges": []
+  },
+  "content": {
+    "story": [
+      "**The problems:** TCP’s head-of-line blocking (one lost packet stalls everything), two separate handshakes (TCP, then TLS), and connections that break when your IP changes.",
+      "**The invention:** Google started **QUIC** around 2012. It runs on **UDP** and rebuilds reliability **per stream**, with TLS 1.3 built in. Standardised as QUIC (RFC 9000, May 2021) and **HTTP/3** (RFC 9114, **June 2022**). Compare with level 6: there it took three round trips to send a request; here, two. About 4 in 10 websites support HTTP/3 (W3Techs, 2026)."
+    ],
+    "comparison": "**TCP is one queue at one counter:** if one customer’s paperwork is missing, everyone waits. **QUIC opens a counter per customer.**",
+    "whatBreaksNext": "Nothing is ever finished. Right now people are working on satellite internet, encryption that quantum computers can’t break, and AI traffic. You now know enough to follow those stories.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "One round trip to set up instead of two or three; a lost packet only delays its own file; and your download keeps going when you walk out of Wi-Fi range, because QUIC identifies the connection by an ID, not your IP address."
+    },
+    "realLifeExamples": [
+      "You’re watching a video on your phone and walk out of home Wi-Fi onto the road. With HTTP/3 it keeps playing; with older protocols it may stop and reconnect. Google, YouTube and Facebook already support HTTP/3.",
+      "Google Search and YouTube already use HTTP/3 for most Chrome users. If you open DevTools → Network on youtube.com, you’ll often see h3 in the Protocol column.",
+      "On a busy train with bad signal, HTTP/3 helps: a lost packet holds up only one image, not the whole page."
+    ],
+    "systemDesign": [
+      "You usually get HTTP/3 by **switching it on** at your CDN or load balancer, not by writing code.",
+      "Keep the **HTTP/2 fallback**: some networks block UDP.",
+      "The big lesson of Part 2: each new protocol cut **round trips and waiting**. Users feel latency more than bandwidth."
+    ],
+    "watchOut": "QUIC uses UDP, and some office and school firewalls block UDP. Browsers then quietly fall back to HTTP/2 over TCP, so your site must work well on both.",
+    "resources": [
+      {
+        "name": "UDP",
+        "detail": "Simple packets underneath"
+      },
+      {
+        "name": "CPU",
+        "detail": "QUIC runs in the app, not the OS kernel: a bit more work"
+      },
+      {
+        "name": "Round trips",
+        "detail": "1 to set up, 0 to resume"
+      }
+    ],
+    "words": [
+      {
+        "term": "QUIC",
+        "meaning": "a fast, encrypted transport built on UDP"
+      },
+      {
+        "term": "HTTP/3",
+        "meaning": "HTTP running over QUIC"
+      },
+      {
+        "term": "0-RTT",
+        "meaning": "sending data in the very first message to a known server"
+      },
+      {
+        "term": "Connection ID",
+        "meaning": "a label that keeps a connection alive when your IP changes"
+      }
+    ],
+    "videos": [
+      {
+        "title": "HTTP/1 to HTTP/2 to HTTP/3",
+        "channel": "ByteByteGo",
+        "url": "https://www.youtube.com/results?search_query=ByteByteGo%20HTTP%2F1%20to%20HTTP%2F2%20to%20HTTP%2F3"
+      },
+      {
+        "title": "QUIC explained",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=QUIC%20protocol%20explained%20HTTP%2F3"
+      }
+    ],
+    "reading": [
+      {
+        "title": "HTTP/3: the past, the present, and the future",
+        "source": "Cloudflare blog · the story of QUIC",
+        "url": "https://blog.cloudflare.com/http3-the-past-present-and-future/"
+      },
+      {
+        "title": "What is HTTP/3?",
+        "source": "Cloudflare Learning Center · easy article",
+        "url": "https://www.cloudflare.com/learning/performance/what-is-http3/"
+      }
+    ]
+  }
+}

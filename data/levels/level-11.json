@@ -1,0 +1,221 @@
+{
+  "id": 11,
+  "slug": "1983-dns-replaces-one-big-file",
+  "part": 2,
+  "categoryId": "birth",
+  "title": "1983: **DNS** replaces one big file",
+  "year": 1983,
+  "yearLabel": "1983",
+  "event": "DNS",
+  "subtitle": "Problem: one list of every computer’s name",
+  "category": {
+    "id": "birth",
+    "name": "Birth",
+    "part": 2
+  },
+  "cost": "**Before:** download the whole list · **after:** one small question, usually cached",
+  "simulation": {
+    "startTraffic": 300,
+    "unit": "requests / s",
+    "resendDropped": false,
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "users",
+        "x": 50,
+        "y": 200,
+        "label": "Computers"
+      },
+      {
+        "id": "res",
+        "kind": "dns",
+        "x": 190,
+        "y": 200,
+        "label": "Resolver",
+        "sublabel": "remembers answers",
+        "capacity": 1000
+      },
+      {
+        "id": "hosts",
+        "kind": "file",
+        "x": 190,
+        "y": 335,
+        "label": "HOSTS.TXT",
+        "sublabel": "retired"
+      },
+      {
+        "id": "root",
+        "kind": "dns",
+        "x": 400,
+        "y": 70,
+        "label": "Root",
+        "sublabel": "top of the tree",
+        "capacity": 300
+      },
+      {
+        "id": "com",
+        "kind": "dns",
+        "x": 320,
+        "y": 200,
+        "label": ".com",
+        "capacity": 500
+      },
+      {
+        "id": "edu",
+        "kind": "dns",
+        "x": 480,
+        "y": 200,
+        "label": ".edu",
+        "capacity": 500
+      },
+      {
+        "id": "ex",
+        "kind": "server",
+        "x": 320,
+        "y": 330,
+        "label": "example.com"
+      },
+      {
+        "id": "ucla",
+        "kind": "server",
+        "x": 480,
+        "y": 330,
+        "label": "ucla.edu"
+      }
+    ],
+    "routes": [
+      {
+        "path": [
+          "u",
+          "res"
+        ],
+        "weight": 0.7
+      },
+      {
+        "path": [
+          "u",
+          "res",
+          "root"
+        ],
+        "weight": 0.1
+      },
+      {
+        "path": [
+          "u",
+          "res",
+          "com"
+        ],
+        "weight": 0.1
+      },
+      {
+        "path": [
+          "u",
+          "res",
+          "edu"
+        ],
+        "weight": 0.1
+      }
+    ],
+    "extraEdges": [
+      [
+        "root",
+        "com"
+      ],
+      [
+        "root",
+        "edu"
+      ],
+      [
+        "com",
+        "ex"
+      ],
+      [
+        "edu",
+        "ucla"
+      ]
+    ]
+  },
+  "content": {
+    "story": [
+      "**The problem:** every computer downloaded one file, **HOSTS.TXT**, from the Network Information Center at SRI. It listed every name and number on the network. As the network grew, the file got huge, changed constantly, and one centre had to handle every update and download. Names also clashed.",
+      "**The invention:** **Paul Mockapetris** designed the **Domain Name System** (RFC 882 and 883, November 1983). Names became a **tree**: the root points to .com, .edu, .org…; each of those points to the owners of names below it. Nobody has to know everything, and answers are cached. The dashed lines show the tree."
+    ],
+    "comparison": "**Before:** one giant phone book for the whole world, reprinted every week. **After:** each country, city and company keeps its own small directory, and they point to each other.",
+    "whatBreaksNext": "Computers could now find each other by name. But **information** was still hard to find: every system stored and shared documents its own way, with no links between them.",
+    "gain": {
+      "title": "What this level gives you",
+      "text": "**Delegation:** .com doesn’t need every website’s number; it only knows who is in charge of each name. No single list, no single overloaded centre."
+    },
+    "realLifeExamples": [
+      "Imagine one office in Dhaka keeping the phone number of every person in Bangladesh, and everyone downloading the whole list every week. DNS works instead like asking the country, then the district, then the union office, where each office keeps only its own list.",
+      "Before DNS was like everyone carrying a printed list of every phone number in the country. A new person joined, and the whole list had to be reprinted and sent again.",
+      "University email addresses like name@du.ac.bd: the .bd part is managed for the country, and du.ac.bd by the university itself. That’s delegation, in a name you already know."
+    ],
+    "systemDesign": [
+      "One central list = a **bottleneck** and a **single point of failure**. Splitting it up (delegation) plus caching fixes both.",
+      "The same pattern shows up as **sharding** (split data by owner) and layers of caches.",
+      "Caching makes things fast but **stale**: always decide how old is OK (the TTL)."
+    ],
+    "watchOut": "DNS was designed without security: answers could be faked (“DNS spoofing”). **DNSSEC** (signed answers) and encrypted DNS (DNS over HTTPS) were added decades later.",
+    "resources": [
+      {
+        "name": "Root servers",
+        "detail": "Tiny job: point to the TLD servers"
+      },
+      {
+        "name": "TLD servers",
+        "detail": "Point to each domain’s name server"
+      },
+      {
+        "name": "Caches",
+        "detail": "Absorb most of the questions"
+      }
+    ],
+    "words": [
+      {
+        "term": "HOSTS.TXT",
+        "meaning": "the old single list of every name and number"
+      },
+      {
+        "term": "Domain",
+        "meaning": "a name in the DNS tree, like ucla.edu"
+      },
+      {
+        "term": "Delegation",
+        "meaning": "handing part of the tree to someone else"
+      },
+      {
+        "term": "Hierarchy",
+        "meaning": "a tree with levels: root → .com → example.com"
+      },
+      {
+        "term": "DNSSEC",
+        "meaning": "digital signatures on DNS answers"
+      }
+    ],
+    "videos": [
+      {
+        "title": "How DNS works",
+        "channel": "explained",
+        "url": "https://www.youtube.com/results?search_query=how%20DNS%20works%20history%20HOSTS.TXT%20Mockapetris"
+      },
+      {
+        "title": "DNS explained in 100 seconds",
+        "channel": "Fireship",
+        "url": "https://www.youtube.com/results?search_query=Fireship%20DNS%20explained%20in%20100%20seconds"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Development of the Domain Name System (1988)",
+        "source": "Paul Mockapetris · the inventor’s own story (PDF)",
+        "url": "https://www.cs.princeton.edu/courses/archive/fall08/cos561/papers/mockapetris88.pdf"
+      },
+      {
+        "title": "RFC 882: Domain names, concepts and facilities",
+        "source": "The original 1983 document",
+        "url": "https://www.rfc-editor.org/rfc/rfc882"
+      }
+    ]
+  }
+}
